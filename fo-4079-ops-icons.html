@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPS Product Category Icons - design review</title>
+  <style>
+    :root { font: 14px/1.45 "Segoe UI", Arial, sans-serif; color: #23313d; background: #edf1f5; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .review { background: #142f45; color: white; padding: 18px max(24px, calc((100% - 1500px) / 2)); }
+    .review h1 { margin: 0 0 4px; font-size: 19px; }
+    .review p { margin: 0; color: #d7e3ed; }
+    .review a { color: white; font-weight: 600; }
+    .wrap { max-width: 1500px; margin: auto; padding: 20px; }
+    .intro, .poll { background: white; padding: 20px 24px; border: 1px solid #dce3e9; border-radius: 8px; }
+    .intro h2, .poll h2 { margin: 0 0 6px; font-size: 19px; }
+    .intro p, .poll p { margin: 6px 0 14px; color: #526371; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice, .secondary { border: 1px solid #b9c9d6; border-radius: 4px; padding: 8px 13px; background: white; color: #24465f; }
+    .choice[aria-pressed="true"] { background: #e8f3fb; border-color: #1874b9; color: #005b9f; font-weight: 600; }
+    .choice:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #4e9bd7; outline-offset: 2px; }
+    .prototype { margin: 18px 0; background: #f7f9fb; border: 1px solid #dce3e9; border-radius: 8px; display: grid; grid-template-columns: 220px minmax(0, 1fr); overflow: hidden; min-height: 710px; }
+    .rail { background: white; border-right: 1px solid #dce3e9; padding: 20px 14px; }
+    .rail-search { border: 1px solid #cbd6df; border-radius: 4px; padding: 8px 10px; color: #71818e; }
+    .rail-title { margin: 26px 8px 8px; font-weight: 700; }
+    .rail-item { display: block; padding: 9px; color: #5a6c79; }
+    .rail-item.current { background: #e7f2fa; color: #0067ac; border-radius: 4px; font-weight: 600; }
+    .main { padding: 22px 26px; min-width: 0; }
+    .main h2 { margin: 0; font-size: 23px; }
+    .subtitle { color: #6a7c89; margin: 2px 0 22px; }
+    .section { margin-bottom: 20px; }
+    .section h3 { margin: 0 0 9px; font-size: 16px; }
+    .card { background: white; border: 1px solid #d9e1e8; border-radius: 5px; overflow: hidden; }
+    .toolbar { min-height: 62px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 10px 12px; }
+    .search { display: flex; align-items: center; border: 1px solid #aebfcb; border-radius: 24px; padding: 7px 12px; width: min(280px, 100%); background: white; color: #5c6e7c; }
+    .search input { width: 100%; border: 0; outline: 0; padding: 0 8px; min-width: 0; }
+    .primary { border: 1px solid #0865a5; border-radius: 4px; padding: 8px 13px; background: #086bb0; color: white; white-space: nowrap; }
+    .table-scroll { overflow: auto; max-height: 240px; border-top: 1px solid #e4e9ed; }
+    table { border-collapse: collapse; width: 100%; min-width: 630px; }
+    th { position: sticky; top: 0; background: #f5f8fa; color: #526674; text-align: left; font-size: 12px; }
+    th, td { padding: 9px 13px; border-bottom: 1px solid #e9eef2; }
+    td.code { font: 12px Consolas, monospace; color: #455867; }
+    .glyph { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: #334c5c; font-size: 20px; line-height: 1; }
+    .glyph svg { width: 20px; height: 20px; fill: currentColor; }
+    .actions { white-space: nowrap; }
+    .action { background: none; border: 0; color: #426071; padding: 3px 7px; font-size: 16px; }
+    .empty { color: #607482; text-align: center; }
+    .poll iframe { display: block; width: 100%; height: 640px; border: 0; border-radius: 8px; }
+    .poll-note { font-size: 12px; }
+    dialog { border: 0; border-radius: 8px; padding: 0; box-shadow: 0 16px 50px #00000055; width: min(470px, calc(100vw - 32px)); color: #23313d; }
+    dialog::backdrop { background: #10283880; }
+    .dialog-head, .dialog-foot { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e3e9ed; }
+    .dialog-head h3 { margin: 0; font-size: 17px; }
+    .dialog-body { padding: 18px 20px; display: grid; gap: 14px; }
+    .dialog-body label { display: grid; gap: 5px; font-weight: 600; }
+    .dialog-body input, .dialog-body select { width: 100%; border: 1px solid #b5c5d0; border-radius: 4px; padding: 9px; font: inherit; background: white; }
+    .icon-field { display: grid; gap: 5px; }
+    .icon-field > span { font-weight: 600; }
+    .icon-control { position: relative; }
+    .icon-combobox { display: flex; align-items: center; gap: 8px; padding-left: 10px; border: 1px solid #b5c5d0; border-radius: 4px; background: white; }
+    .icon-combobox:focus-within { outline: 2px solid #4e9bd7; outline-offset: 1px; }
+    .dialog-body .icon-combobox input { min-width: 0; border: 0; outline: 0; padding: 9px 0; }
+    .icon-combobox .glyph { flex-shrink: 0; }
+    .icon-combobox .action { padding: 8px 10px; }
+    .dialog-foot { justify-content: end; gap: 8px; border: 0; border-top: 1px solid #e3e9ed; }
+    .icon-options { display: none; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% + 4px); max-height: 180px; overflow: auto; border: 1px solid #d5e0e8; border-radius: 4px; background: white; box-shadow: 0 4px 12px #00000022; }
+    .icon-options.open { display: block; }
+    .icon-option { display: flex; width: 100%; gap: 10px; align-items: center; padding: 8px; background: white; border: 0; text-align: left; }
+    .icon-option:hover { background: #eaf3f9; }
+    .sample { color: #7a5a00; background: #fff3d4; border-radius: 3px; padding: 2px 6px; font-size: 11px; font-weight: 700; vertical-align: middle; }
+    @media (max-width: 760px) { .wrap { padding: 12px; } .prototype { grid-template-columns: 1fr; } .rail { display: none; } .main { padding: 18px 12px; } }
+  </style>
+</head>
+<body>
+  <header class="review">
+    <h1>OPS Product Category Icons: design review</h1>
+    <p>Interactive illustration with sample data, not a live system. <a href="#feedback">Vote and give feedback</a></p>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h2>Compare the current layout with the proposed search improvements</h2>
+      <p>Both views retain the existing stacked tables, category editor, and row actions. The proposal adds one search per table and a searchable icon selector. Select the pencil to try the editor.</p>
+      <div class="choices" aria-label="Design views">
+        <button class="choice" type="button" id="current" aria-pressed="false">Current layout</button>
+        <button class="choice" type="button" id="proposed" aria-pressed="true">Proposed search improvements</button>
+      </div>
+    </section>
+    <section class="prototype" aria-label="Illustrative configuration page">
+      <aside class="rail" aria-label="Configuration navigation">
+        <div class="rail-search">⌕ &nbsp; Search configuration</div>
+        <div class="rail-title">OPS Screen &nbsp;⌄</div>
+        <span class="rail-item current">OPS Product Category Icons</span>
+        <span class="rail-item">OPS Screen Presets</span>
+        <span class="rail-item">OPS Services Filters</span>
+        <span class="rail-item">Order Layout / Quick Products</span>
+      </aside>
+      <div class="main">
+        <h2>OPS Product Category Icons <span class="sample">SAMPLE</span></h2>
+        <p class="subtitle">Aviate Administration data</p>
+        <section class="section">
+          <h3>Product OPS Categories</h3>
+          <div class="card">
+            <div class="toolbar">
+              <label class="search proposal-only">⌕ <input id="category-search" type="search" placeholder="Search categories" aria-label="Search categories"></label>
+              <button class="primary" type="button" disabled title="Illustrative control">＋ Add new</button>
+            </div>
+            <div class="table-scroll"><table>
+              <thead><tr><th>Name</th><th>Preview</th><th>Icon</th><th>Sort index</th><th>Actions</th></tr></thead>
+              <tbody id="categories"></tbody>
+            </table></div>
+          </div>
+        </section>
+        <section class="section">
+          <h3>Icons</h3>
+          <div class="card">
+            <div class="toolbar">
+              <label class="search proposal-only">⌕ <input id="icon-search" type="search" placeholder="Search icons" aria-label="Search icons"></label>
+              <button class="primary" type="button" disabled title="Illustrative control">＋ Add new</button>
+            </div>
+            <div class="table-scroll"><table>
+              <thead><tr><th>Preview</th><th>Description</th><th>Font ligature</th><th>Actions</th></tr></thead>
+              <tbody id="icons"></tbody>
+            </table></div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="poll" id="feedback">
+      <h2>Team feedback</h2>
+      <p>Compare the views above, then vote. Results are collected by StrawPoll and update as people respond.</p>
+      <iframe src="https://strawpoll.com/r/8Lo2Bef4?embed=1&amp;transparent=1" title="OPS icon configuration design feedback poll" loading="lazy"></iframe>
+      <p class="poll-note">If the poll does not load, <a href="https://strawpoll.com/r/8Lo2Bef4" target="_blank" rel="noopener noreferrer">open the poll</a>. <a href="https://strawpoll.com/r/8Lo2Bef4/results" target="_blank" rel="noopener noreferrer">View results</a>.</p>
+      <p class="poll-note">Sample icons: Material Design Icons by Pictogrammers and Material Icons by Google, under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</p>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-head"><h3 id="editor-title">Edit Product OPS Categories</h3><button class="action" id="close" type="button" aria-label="Close">×</button></div>
+    <div class="dialog-body">
+      <label>Name <input id="name" type="text"></label>
+      <div class="icon-field">
+        <span id="icon-field-label">Icon</span>
+        <div class="icon-control proposal-only">
+          <div class="icon-combobox">
+            <span id="selected-icon" class="glyph" aria-hidden="true"></span>
+            <input id="icon-picker" autocomplete="off" type="text" role="combobox" aria-labelledby="icon-field-label" aria-autocomplete="list" aria-controls="icon-options" aria-expanded="false">
+            <button type="button" class="action" id="icon-toggle" aria-label="Show icons" aria-controls="icon-options">⌄</button>
+          </div>
+          <div id="icon-options" class="icon-options" role="listbox" aria-label="Available icons"></div>
+        </div>
+        <select id="icon-select" class="current-only" aria-labelledby="icon-field-label" hidden></select>
+      </div>
+      <label>Sort index <input id="sort-index" type="number"></label>
+      <small>Changes in this illustration stay in your browser and never affect the application.</small>
+    </div>
+    <div class="dialog-foot"><button class="secondary" id="cancel" type="button">Cancel</button><button class="primary" id="apply" type="button">Apply</button></div>
+  </dialog>
+  <script>
+    const svg = (viewBox, path) => `<svg viewBox="${viewBox}" aria-hidden="true"><path d="${path}"></path></svg>`;
+    const iconData = [
+      { description: 'Airplane Alert', ligature: 'mdi mdi-airplane-alert', glyph: svg('0 0 24 24', 'M17.56 3.91C18.15 4.5 18.15 5.45 17.56 6.03L13.67 9.92L15.79 19.11L14.38 20.53L10.5 13.1L6.6 17L6.96 19.47L5.89 20.53L4.13 17.35L.944 15.58L2 14.5L4.5 14.87L8.37 11L.944 7.09L2.36 5.68L11.55 7.8L15.44 3.91C16 3.33 17 3.33 17.56 3.91M20 7V13H22V7H20M20 17H22V15H20V17Z') },
+      { description: 'Taxi', ligature: 'local_taxi', glyph: svg('0 -960 960 960', 'M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h100v-80h240v80h100q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm68 240q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z') },
+      { description: 'Account balance', ligature: 'account_balance', glyph: svg('0 -960 960 960', 'M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-120v-80h800v80H80Zm600-160v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Zm178-80h444L480-830 258-720Z') },
+      { description: 'Assignment', ligature: 'assignment', glyph: svg('0 -960 960 960', 'M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Z') },
+      { description: 'Cancel', ligature: 'cancel', glyph: svg('0 -960 960 960', 'm336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z') }
+    ];
+    const categoryData = [
+      { name: 'Airplane Alert', icon: 0, sort: 0 },
+      { name: 'Taxi', icon: 1, sort: 1 },
+      { name: 'Account', icon: 2, sort: 2 },
+      { name: 'Assignments', icon: 3, sort: 3 },
+      { name: 'Cancel', icon: 4, sort: 4 }
+    ];
+    const el = (id) => document.getElementById(id);
+    let proposed = true;
+    let editing = null;
+    let selectedIcon = null;
+    const label = (icon) => `${icon.description} (${icon.ligature})`;
+    const actions = (index, editable) => `<span class="actions"><button type="button" class="action" ${editable ? `data-edit="${index}"` : 'disabled'} aria-label="Edit">✎</button><button type="button" class="action" disabled aria-label="History">◷</button><button type="button" class="action" disabled aria-label="Delete">▤</button></span>`;
+    function render() {
+      const catSearch = proposed ? el('category-search').value.trim().toLowerCase() : '';
+      const iconSearch = proposed ? el('icon-search').value.trim().toLowerCase() : '';
+      const cats = categoryData.map((item, index) => ({ item, index })).filter(({item}) => `${item.name} ${label(iconData[item.icon])} ${item.sort}`.toLowerCase().includes(catSearch));
+      const icons = iconData.filter((item) => `${item.description} ${item.ligature}`.toLowerCase().includes(iconSearch));
+      el('categories').innerHTML = cats.map(({item, index}) => `<tr><td>${item.name}</td><td><span class="glyph" aria-hidden="true">${iconData[item.icon].glyph}</span></td><td class="code">${label(iconData[item.icon])}</td><td>${item.sort}</td><td>${actions(index, true)}</td></tr>`).join('') || '<tr><td class="empty" colspan="5">No matching records.</td></tr>';
+      el('icons').innerHTML = icons.map((item) => `<tr><td><span class="glyph" aria-hidden="true">${item.glyph}</span></td><td>${item.description}</td><td class="code">${item.ligature}</td><td>${actions(0, false)}</td></tr>`).join('') || '<tr><td class="empty" colspan="4">No matching records.</td></tr>';
+    }
+    function setView(value) {
+      proposed = value;
+      el('current').setAttribute('aria-pressed', String(!value));
+      el('proposed').setAttribute('aria-pressed', String(value));
+      document.querySelectorAll('.proposal-only').forEach((node) => { node.hidden = !value; node.style.display = value ? '' : 'none'; });
+      document.querySelectorAll('.current-only').forEach((node) => { node.hidden = value; });
+      render();
+    }
+    function closeOptions() {
+      el('icon-options').classList.remove('open');
+      el('icon-picker').setAttribute('aria-expanded', 'false');
+    }
+    function showOptions(showAll = false) {
+      const query = showAll ? '' : el('icon-picker').value.trim().toLowerCase();
+      const options = iconData.map((item, index) => ({item, index})).filter(({item}) => !query || label(item).toLowerCase().includes(query));
+      el('icon-options').innerHTML = options.map(({item,index}) => `<button type="button" class="icon-option" role="option" data-icon="${index}"><span class="glyph" aria-hidden="true">${item.glyph}</span><span>${label(item)}</span></button>`).join('') || '<div class="empty">No matching icons.</div>';
+      el('icon-options').classList.add('open');
+      el('icon-picker').setAttribute('aria-expanded', 'true');
+    }
+    el('current').addEventListener('click', () => setView(false));
+    el('proposed').addEventListener('click', () => setView(true));
+    el('category-search').addEventListener('input', render);
+    el('icon-search').addEventListener('input', render);
+    el('categories').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-edit]');
+      if (!button) return;
+      editing = Number(button.dataset.edit);
+      selectedIcon = categoryData[editing].icon;
+      el('name').value = categoryData[editing].name;
+      el('sort-index').value = categoryData[editing].sort;
+      el('icon-picker').value = label(iconData[selectedIcon]);
+      el('selected-icon').innerHTML = iconData[selectedIcon].glyph;
+      el('icon-select').value = String(selectedIcon);
+      closeOptions();
+      el('editor').showModal();
+    });
+    el('icon-picker').addEventListener('focus', () => { if (proposed) { el('icon-picker').select(); showOptions(true); } });
+    el('icon-picker').addEventListener('input', () => { selectedIcon = null; el('selected-icon').innerHTML = ''; showOptions(); });
+    el('icon-picker').addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        showOptions(selectedIcon !== null);
+        el('icon-options').querySelector('button')?.focus();
+      } else if (event.key === 'Escape' && el('icon-options').classList.contains('open')) {
+        event.preventDefault();
+        closeOptions();
+      }
+    });
+    el('icon-toggle').addEventListener('mousedown', (event) => event.preventDefault());
+    el('icon-toggle').addEventListener('click', () => {
+      if (el('icon-options').classList.contains('open')) closeOptions();
+      else showOptions(true);
+    });
+    el('icon-select').addEventListener('change', () => { selectedIcon = Number(el('icon-select').value); });
+    el('icon-options').addEventListener('click', (event) => {
+      const button = event.target.closest('[data-icon]');
+      if (!button) return;
+      selectedIcon = Number(button.dataset.icon);
+      el('icon-picker').value = label(iconData[selectedIcon]);
+      el('selected-icon').innerHTML = iconData[selectedIcon].glyph;
+      closeOptions();
+      el('icon-toggle').focus();
+    });
+    el('editor').addEventListener('click', (event) => { if (!event.target.closest('.icon-control')) closeOptions(); });
+    ['close', 'cancel'].forEach((id) => el(id).addEventListener('click', () => el('editor').close()));
+    el('apply').addEventListener('click', () => {
+      if (editing === null || selectedIcon === null || !el('name').value.trim()) return;
+      categoryData[editing] = { name: el('name').value.trim().replace(/[<>&"']/g, ''), icon: selectedIcon, sort: Number(el('sort-index').value) };
+      el('editor').close();
+      render();
+    });
+    el('icon-select').innerHTML = iconData.map((item, index) => `<option value="${index}">${label(item)}</option>`).join('');
+    setView(true);
+  </script>
+  <script src="https://strawpoll.com/embed.js" async></script>
+</body>
+</html>
