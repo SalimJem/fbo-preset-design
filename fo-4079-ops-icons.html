@@ -1,267 +1,2732 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OPS Product Category Icons - design review</title>
-  <style>
-    :root { font: 14px/1.45 "Segoe UI", Arial, sans-serif; color: #23313d; background: #edf1f5; }
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    body { margin: 0; }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .review { background: #142f45; color: white; padding: 18px max(24px, calc((100% - 1500px) / 2)); }
-    .review h1 { margin: 0 0 4px; font-size: 19px; }
-    .review p { margin: 0; color: #d7e3ed; }
-    .review a { color: white; font-weight: 600; }
-    .wrap { max-width: 1500px; margin: auto; padding: 20px; }
-    .intro, .poll { background: white; padding: 20px 24px; border: 1px solid #dce3e9; border-radius: 8px; }
-    .intro h2, .poll h2 { margin: 0 0 6px; font-size: 19px; }
-    .intro p, .poll p { margin: 6px 0 14px; color: #526371; }
-    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
-    .choice, .secondary { border: 1px solid #b9c9d6; border-radius: 4px; padding: 8px 13px; background: white; color: #24465f; }
-    .choice[aria-pressed="true"] { background: #e8f3fb; border-color: #1874b9; color: #005b9f; font-weight: 600; }
-    .choice:focus-visible, button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #4e9bd7; outline-offset: 2px; }
-    .prototype { margin: 18px 0; background: #f7f9fb; border: 1px solid #dce3e9; border-radius: 8px; display: grid; grid-template-columns: 220px minmax(0, 1fr); overflow: hidden; min-height: 710px; }
-    .rail { background: white; border-right: 1px solid #dce3e9; padding: 20px 14px; }
-    .rail-search { border: 1px solid #cbd6df; border-radius: 4px; padding: 8px 10px; color: #71818e; }
-    .rail-title { margin: 26px 8px 8px; font-weight: 700; }
-    .rail-item { display: block; padding: 9px; color: #5a6c79; }
-    .rail-item.current { background: #e7f2fa; color: #0067ac; border-radius: 4px; font-weight: 600; }
-    .main { padding: 22px 26px; min-width: 0; }
-    .main h2 { margin: 0; font-size: 23px; }
-    .subtitle { color: #6a7c89; margin: 2px 0 22px; }
-    .section { margin-bottom: 20px; }
-    .section h3 { margin: 0 0 9px; font-size: 16px; }
-    .card { background: white; border: 1px solid #d9e1e8; border-radius: 5px; overflow: hidden; }
-    .toolbar { min-height: 62px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 10px 12px; }
-    .search { display: flex; align-items: center; border: 1px solid #aebfcb; border-radius: 24px; padding: 7px 12px; width: min(280px, 100%); background: white; color: #5c6e7c; }
-    .search input { width: 100%; border: 0; outline: 0; padding: 0 8px; min-width: 0; }
-    .primary { border: 1px solid #0865a5; border-radius: 4px; padding: 8px 13px; background: #086bb0; color: white; white-space: nowrap; }
-    .table-scroll { overflow: auto; max-height: 240px; border-top: 1px solid #e4e9ed; }
-    table { border-collapse: collapse; width: 100%; min-width: 630px; }
-    th { position: sticky; top: 0; background: #f5f8fa; color: #526674; text-align: left; font-size: 12px; }
-    th, td { padding: 9px 13px; border-bottom: 1px solid #e9eef2; }
-    td.code { font: 12px Consolas, monospace; color: #455867; }
-    .glyph { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: #334c5c; font-size: 20px; line-height: 1; }
-    .glyph svg { width: 20px; height: 20px; fill: currentColor; }
-    .actions { white-space: nowrap; }
-    .action { background: none; border: 0; color: #426071; padding: 3px 7px; font-size: 16px; }
-    .empty { color: #607482; text-align: center; }
-    .poll iframe { display: block; width: 100%; height: 640px; border: 0; border-radius: 8px; }
-    .poll-note { font-size: 12px; }
-    dialog { border: 0; border-radius: 8px; padding: 0; box-shadow: 0 16px 50px #00000055; width: min(470px, calc(100vw - 32px)); color: #23313d; }
-    dialog::backdrop { background: #10283880; }
-    .dialog-head, .dialog-foot { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e3e9ed; }
-    .dialog-head h3 { margin: 0; font-size: 17px; }
-    .dialog-body { padding: 18px 20px; display: grid; gap: 14px; }
-    .dialog-body label { display: grid; gap: 5px; font-weight: 600; }
-    .dialog-body input, .dialog-body select { width: 100%; border: 1px solid #b5c5d0; border-radius: 4px; padding: 9px; font: inherit; background: white; }
-    .icon-field { display: grid; gap: 5px; }
-    .icon-field > span { font-weight: 600; }
-    .icon-control { position: relative; }
-    .icon-combobox { display: flex; align-items: center; gap: 8px; padding-left: 10px; border: 1px solid #b5c5d0; border-radius: 4px; background: white; }
-    .icon-combobox:focus-within { outline: 2px solid #4e9bd7; outline-offset: 1px; }
-    .dialog-body .icon-combobox input { min-width: 0; border: 0; outline: 0; padding: 9px 0; }
-    .icon-combobox .glyph { flex-shrink: 0; }
-    .icon-combobox .action { padding: 8px 10px; }
-    .dialog-foot { justify-content: end; gap: 8px; border: 0; border-top: 1px solid #e3e9ed; }
-    .icon-options { display: none; position: absolute; z-index: 1; left: 0; right: 0; top: calc(100% + 4px); max-height: 180px; overflow: auto; border: 1px solid #d5e0e8; border-radius: 4px; background: white; box-shadow: 0 4px 12px #00000022; }
-    .icon-options.open { display: block; }
-    .icon-option { display: flex; width: 100%; gap: 10px; align-items: center; padding: 8px; background: white; border: 0; text-align: left; }
-    .icon-option:hover { background: #eaf3f9; }
-    .sample { color: #7a5a00; background: #fff3d4; border-radius: 3px; padding: 2px 6px; font-size: 11px; font-weight: 700; vertical-align: middle; }
-    @media (max-width: 760px) { .wrap { padding: 12px; } .prototype { grid-template-columns: 1fr; } .rail { display: none; } .main { padding: 18px 12px; } }
-  </style>
-</head>
-<body>
-  <header class="review">
-    <h1>OPS Product Category Icons: design review</h1>
-    <p>Interactive illustration with sample data, not a live system. <a href="#feedback">Vote and give feedback</a></p>
-  </header>
-  <main class="wrap">
-    <section class="intro">
-      <h2>Compare the current layout with the proposed search improvements</h2>
-      <p>Both views retain the existing stacked tables, category editor, and row actions. The proposal adds one search per table and a searchable icon selector. Select the pencil to try the editor.</p>
-      <div class="choices" aria-label="Design views">
-        <button class="choice" type="button" id="current" aria-pressed="false">Current layout</button>
-        <button class="choice" type="button" id="proposed" aria-pressed="true">Proposed search improvements</button>
-      </div>
-    </section>
-    <section class="prototype" aria-label="Illustrative configuration page">
-      <aside class="rail" aria-label="Configuration navigation">
-        <div class="rail-search">⌕ &nbsp; Search configuration</div>
-        <div class="rail-title">OPS Screen &nbsp;⌄</div>
-        <span class="rail-item current">OPS Product Category Icons</span>
-        <span class="rail-item">OPS Screen Presets</span>
-        <span class="rail-item">OPS Services Filters</span>
-        <span class="rail-item">Order Layout / Quick Products</span>
-      </aside>
-      <div class="main">
-        <h2>OPS Product Category Icons <span class="sample">SAMPLE</span></h2>
-        <p class="subtitle">Aviate Administration data</p>
-        <section class="section">
-          <h3>Product OPS Categories</h3>
-          <div class="card">
-            <div class="toolbar">
-              <label class="search proposal-only">⌕ <input id="category-search" type="search" placeholder="Search categories" aria-label="Search categories"></label>
-              <button class="primary" type="button" disabled title="Illustrative control">＋ Add new</button>
-            </div>
-            <div class="table-scroll"><table>
-              <thead><tr><th>Name</th><th>Preview</th><th>Icon</th><th>Sort index</th><th>Actions</th></tr></thead>
-              <tbody id="categories"></tbody>
-            </table></div>
-          </div>
-        </section>
-        <section class="section">
-          <h3>Icons</h3>
-          <div class="card">
-            <div class="toolbar">
-              <label class="search proposal-only">⌕ <input id="icon-search" type="search" placeholder="Search icons" aria-label="Search icons"></label>
-              <button class="primary" type="button" disabled title="Illustrative control">＋ Add new</button>
-            </div>
-            <div class="table-scroll"><table>
-              <thead><tr><th>Preview</th><th>Description</th><th>Font ligature</th><th>Actions</th></tr></thead>
-              <tbody id="icons"></tbody>
-            </table></div>
-          </div>
-        </section>
-      </div>
-    </section>
-    <section class="poll" id="feedback">
-      <h2>Team feedback</h2>
-      <p>Compare the views above, then vote. Results are collected by StrawPoll and update as people respond.</p>
-      <iframe src="https://strawpoll.com/r/8Lo2Bef4?embed=1&amp;transparent=1" title="OPS icon configuration design feedback poll" loading="lazy"></iframe>
-      <p class="poll-note">If the poll does not load, <a href="https://strawpoll.com/r/8Lo2Bef4" target="_blank" rel="noopener noreferrer">open the poll</a>. <a href="https://strawpoll.com/r/8Lo2Bef4/results" target="_blank" rel="noopener noreferrer">View results</a>.</p>
-      <p class="poll-note">Sample icons: Material Design Icons by Pictogrammers and Material Icons by Google, under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>.</p>
-    </section>
-  </main>
-  <dialog id="editor" aria-labelledby="editor-title">
-    <div class="dialog-head"><h3 id="editor-title">Edit Product OPS Categories</h3><button class="action" id="close" type="button" aria-label="Close">×</button></div>
-    <div class="dialog-body">
-      <label>Name <input id="name" type="text"></label>
-      <div class="icon-field">
-        <span id="icon-field-label">Icon</span>
-        <div class="icon-control proposal-only">
-          <div class="icon-combobox">
-            <span id="selected-icon" class="glyph" aria-hidden="true"></span>
-            <input id="icon-picker" autocomplete="off" type="text" role="combobox" aria-labelledby="icon-field-label" aria-autocomplete="list" aria-controls="icon-options" aria-expanded="false">
-            <button type="button" class="action" id="icon-toggle" aria-label="Show icons" aria-controls="icon-options">⌄</button>
-          </div>
-          <div id="icon-options" class="icon-options" role="listbox" aria-label="Available icons"></div>
-        </div>
-        <select id="icon-select" class="current-only" aria-labelledby="icon-field-label" hidden></select>
-      </div>
-      <label>Sort index <input id="sort-index" type="number"></label>
-      <small>Changes in this illustration stay in your browser and never affect the application.</small>
-    </div>
-    <div class="dialog-foot"><button class="secondary" id="cancel" type="button">Cancel</button><button class="primary" id="apply" type="button">Apply</button></div>
-  </dialog>
-  <script>
-    const svg = (viewBox, path) => `<svg viewBox="${viewBox}" aria-hidden="true"><path d="${path}"></path></svg>`;
-    const iconData = [
-      { description: 'Airplane Alert', ligature: 'mdi mdi-airplane-alert', glyph: svg('0 0 24 24', 'M17.56 3.91C18.15 4.5 18.15 5.45 17.56 6.03L13.67 9.92L15.79 19.11L14.38 20.53L10.5 13.1L6.6 17L6.96 19.47L5.89 20.53L4.13 17.35L.944 15.58L2 14.5L4.5 14.87L8.37 11L.944 7.09L2.36 5.68L11.55 7.8L15.44 3.91C16 3.33 17 3.33 17.56 3.91M20 7V13H22V7H20M20 17H22V15H20V17Z') },
-      { description: 'Taxi', ligature: 'local_taxi', glyph: svg('0 -960 960 960', 'M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h100v-80h240v80h100q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm68 240q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z') },
-      { description: 'Account balance', ligature: 'account_balance', glyph: svg('0 -960 960 960', 'M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-120v-80h800v80H80Zm600-160v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Zm178-80h444L480-830 258-720Z') },
-      { description: 'Assignment', ligature: 'assignment', glyph: svg('0 -960 960 960', 'M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Z') },
-      { description: 'Cancel', ligature: 'cancel', glyph: svg('0 -960 960 960', 'm336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z') }
-    ];
-    const categoryData = [
-      { name: 'Airplane Alert', icon: 0, sort: 0 },
-      { name: 'Taxi', icon: 1, sort: 1 },
-      { name: 'Account', icon: 2, sort: 2 },
-      { name: 'Assignments', icon: 3, sort: 3 },
-      { name: 'Cancel', icon: 4, sort: 4 }
-    ];
-    const el = (id) => document.getElementById(id);
-    let proposed = true;
-    let editing = null;
-    let selectedIcon = null;
-    const label = (icon) => `${icon.description} (${icon.ligature})`;
-    const actions = (index, editable) => `<span class="actions"><button type="button" class="action" ${editable ? `data-edit="${index}"` : 'disabled'} aria-label="Edit">✎</button><button type="button" class="action" disabled aria-label="History">◷</button><button type="button" class="action" disabled aria-label="Delete">▤</button></span>`;
-    function render() {
-      const catSearch = proposed ? el('category-search').value.trim().toLowerCase() : '';
-      const iconSearch = proposed ? el('icon-search').value.trim().toLowerCase() : '';
-      const cats = categoryData.map((item, index) => ({ item, index })).filter(({item}) => `${item.name} ${label(iconData[item.icon])} ${item.sort}`.toLowerCase().includes(catSearch));
-      const icons = iconData.filter((item) => `${item.description} ${item.ligature}`.toLowerCase().includes(iconSearch));
-      el('categories').innerHTML = cats.map(({item, index}) => `<tr><td>${item.name}</td><td><span class="glyph" aria-hidden="true">${iconData[item.icon].glyph}</span></td><td class="code">${label(iconData[item.icon])}</td><td>${item.sort}</td><td>${actions(index, true)}</td></tr>`).join('') || '<tr><td class="empty" colspan="5">No matching records.</td></tr>';
-      el('icons').innerHTML = icons.map((item) => `<tr><td><span class="glyph" aria-hidden="true">${item.glyph}</span></td><td>${item.description}</td><td class="code">${item.ligature}</td><td>${actions(0, false)}</td></tr>`).join('') || '<tr><td class="empty" colspan="4">No matching records.</td></tr>';
-    }
-    function setView(value) {
-      proposed = value;
-      el('current').setAttribute('aria-pressed', String(!value));
-      el('proposed').setAttribute('aria-pressed', String(value));
-      document.querySelectorAll('.proposal-only').forEach((node) => { node.hidden = !value; node.style.display = value ? '' : 'none'; });
-      document.querySelectorAll('.current-only').forEach((node) => { node.hidden = value; });
-      render();
-    }
-    function closeOptions() {
-      el('icon-options').classList.remove('open');
-      el('icon-picker').setAttribute('aria-expanded', 'false');
-    }
-    function showOptions(showAll = false) {
-      const query = showAll ? '' : el('icon-picker').value.trim().toLowerCase();
-      const options = iconData.map((item, index) => ({item, index})).filter(({item}) => !query || label(item).toLowerCase().includes(query));
-      el('icon-options').innerHTML = options.map(({item,index}) => `<button type="button" class="icon-option" role="option" data-icon="${index}"><span class="glyph" aria-hidden="true">${item.glyph}</span><span>${label(item)}</span></button>`).join('') || '<div class="empty">No matching icons.</div>';
-      el('icon-options').classList.add('open');
-      el('icon-picker').setAttribute('aria-expanded', 'true');
-    }
-    el('current').addEventListener('click', () => setView(false));
-    el('proposed').addEventListener('click', () => setView(true));
-    el('category-search').addEventListener('input', render);
-    el('icon-search').addEventListener('input', render);
-    el('categories').addEventListener('click', (event) => {
-      const button = event.target.closest('[data-edit]');
-      if (!button) return;
-      editing = Number(button.dataset.edit);
-      selectedIcon = categoryData[editing].icon;
-      el('name').value = categoryData[editing].name;
-      el('sort-index').value = categoryData[editing].sort;
-      el('icon-picker').value = label(iconData[selectedIcon]);
-      el('selected-icon').innerHTML = iconData[selectedIcon].glyph;
-      el('icon-select').value = String(selectedIcon);
-      closeOptions();
-      el('editor').showModal();
-    });
-    el('icon-picker').addEventListener('focus', () => { if (proposed) { el('icon-picker').select(); showOptions(true); } });
-    el('icon-picker').addEventListener('input', () => { selectedIcon = null; el('selected-icon').innerHTML = ''; showOptions(); });
-    el('icon-picker').addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        showOptions(selectedIcon !== null);
-        el('icon-options').querySelector('button')?.focus();
-      } else if (event.key === 'Escape' && el('icon-options').classList.contains('open')) {
-        event.preventDefault();
-        closeOptions();
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      FO-4079 - all eight OPS configuration pages and acceptance criteria
+    </title>
+    <style>
+      :root {
+        font:
+          14px/1.45 "Segoe UI",
+          Arial,
+          sans-serif;
+        color: #23313d;
+        background: #edf1f5;
       }
-    });
-    el('icon-toggle').addEventListener('mousedown', (event) => event.preventDefault());
-    el('icon-toggle').addEventListener('click', () => {
-      if (el('icon-options').classList.contains('open')) closeOptions();
-      else showOptions(true);
-    });
-    el('icon-select').addEventListener('change', () => { selectedIcon = Number(el('icon-select').value); });
-    el('icon-options').addEventListener('click', (event) => {
-      const button = event.target.closest('[data-icon]');
-      if (!button) return;
-      selectedIcon = Number(button.dataset.icon);
-      el('icon-picker').value = label(iconData[selectedIcon]);
-      el('selected-icon').innerHTML = iconData[selectedIcon].glyph;
-      closeOptions();
-      el('icon-toggle').focus();
-    });
-    el('editor').addEventListener('click', (event) => { if (!event.target.closest('.icon-control')) closeOptions(); });
-    ['close', 'cancel'].forEach((id) => el(id).addEventListener('click', () => el('editor').close()));
-    el('apply').addEventListener('click', () => {
-      if (editing === null || selectedIcon === null || !el('name').value.trim()) return;
-      categoryData[editing] = { name: el('name').value.trim().replace(/[<>&"']/g, ''), icon: selectedIcon, sort: Number(el('sort-index').value) };
-      el('editor').close();
-      render();
-    });
-    el('icon-select').innerHTML = iconData.map((item, index) => `<option value="${index}">${label(item)}</option>`).join('');
-    setView(true);
-  </script>
-  <script src="https://strawpoll.com/embed.js" async></script>
-</body>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .review {
+        background: #142f45;
+        color: white;
+        padding: 18px max(24px, calc((100% - 1500px) / 2));
+      }
+      .review h1 {
+        margin: 0 0 4px;
+        font-size: 19px;
+      }
+      .review p {
+        margin: 0;
+        color: #d7e3ed;
+      }
+      .review a {
+        color: white;
+        font-weight: 600;
+      }
+      .wrap {
+        max-width: 1500px;
+        margin: auto;
+        padding: 20px;
+      }
+      .intro,
+      .poll {
+        background: white;
+        padding: 20px 24px;
+        border: 1px solid #dce3e9;
+        border-radius: 8px;
+      }
+      .intro h2,
+      .poll h2 {
+        margin: 0 0 6px;
+        font-size: 19px;
+      }
+      .intro p,
+      .poll p {
+        margin: 6px 0 14px;
+        color: #526371;
+      }
+      .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .choice,
+      .secondary {
+        border: 1px solid #b9c9d6;
+        border-radius: 4px;
+        padding: 8px 13px;
+        background: white;
+        color: #24465f;
+      }
+      .choice[aria-pressed="true"] {
+        background: #e8f3fb;
+        border-color: #1874b9;
+        color: #005b9f;
+        font-weight: 600;
+      }
+      .choice:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #4e9bd7;
+        outline-offset: 2px;
+      }
+      .prototype {
+        margin: 18px 0;
+        background: #f7f9fb;
+        border: 1px solid #dce3e9;
+        border-radius: 8px;
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        overflow: hidden;
+        min-height: 710px;
+      }
+      .rail {
+        background: white;
+        border-right: 1px solid #dce3e9;
+        padding: 20px 14px;
+      }
+      .rail-search {
+        border: 1px solid #cbd6df;
+        border-radius: 4px;
+        padding: 8px 10px;
+        color: #71818e;
+      }
+      .rail-title {
+        margin: 26px 8px 8px;
+        font-weight: 700;
+      }
+      .rail-item {
+        display: block;
+        padding: 9px;
+        color: #5a6c79;
+      }
+      .rail-item.current {
+        background: #e7f2fa;
+        color: #0067ac;
+        border-radius: 4px;
+        font-weight: 600;
+      }
+      .main {
+        padding: 22px 26px;
+        min-width: 0;
+      }
+      .main h2 {
+        margin: 0;
+        font-size: 23px;
+      }
+      .subtitle {
+        color: #6a7c89;
+        margin: 2px 0 22px;
+      }
+      .section {
+        margin-bottom: 20px;
+      }
+      .section h3 {
+        margin: 0 0 9px;
+        font-size: 16px;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d9e1e8;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .toolbar {
+        min-height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        padding: 10px 12px;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        border: 1px solid #aebfcb;
+        border-radius: 24px;
+        padding: 7px 12px;
+        width: min(280px, 100%);
+        background: white;
+        color: #5c6e7c;
+      }
+      .search input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        padding: 0 8px;
+        min-width: 0;
+      }
+      .primary {
+        border: 1px solid #0865a5;
+        border-radius: 4px;
+        padding: 8px 13px;
+        background: #086bb0;
+        color: white;
+        white-space: nowrap;
+      }
+      .table-scroll {
+        overflow: auto;
+        max-height: 240px;
+        border-top: 1px solid #e4e9ed;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 630px;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #f5f8fa;
+        color: #526674;
+        text-align: left;
+        font-size: 12px;
+      }
+      th,
+      td {
+        padding: 9px 13px;
+        border-bottom: 1px solid #e9eef2;
+      }
+      td.code {
+        font:
+          12px Consolas,
+          monospace;
+        color: #455867;
+      }
+      .glyph {
+        width: 22px;
+        height: 22px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #334c5c;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .glyph svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+      .actions {
+        white-space: nowrap;
+      }
+      .action {
+        background: none;
+        border: 0;
+        color: #426071;
+        padding: 3px 7px;
+        font-size: 16px;
+      }
+      .empty {
+        color: #607482;
+        text-align: center;
+      }
+      .poll iframe {
+        display: block;
+        width: 100%;
+        height: 640px;
+        border: 0;
+        border-radius: 8px;
+      }
+      .poll-note {
+        font-size: 12px;
+      }
+      dialog {
+        border: 0;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: 0 16px 50px #00000055;
+        width: min(470px, calc(100vw - 32px));
+        color: #23313d;
+      }
+      dialog::backdrop {
+        background: #10283880;
+      }
+      .dialog-head,
+      .dialog-foot {
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e3e9ed;
+      }
+      .dialog-head h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+      .dialog-body {
+        padding: 18px 20px;
+        display: grid;
+        gap: 14px;
+      }
+      .dialog-body label {
+        display: grid;
+        gap: 5px;
+        font-weight: 600;
+      }
+      .dialog-body input,
+      .dialog-body select {
+        width: 100%;
+        border: 1px solid #b5c5d0;
+        border-radius: 4px;
+        padding: 9px;
+        font: inherit;
+        background: white;
+      }
+      .icon-field {
+        display: grid;
+        gap: 5px;
+      }
+      .icon-field > span {
+        font-weight: 600;
+      }
+      .icon-control {
+        position: relative;
+      }
+      .icon-combobox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 10px;
+        border: 1px solid #b5c5d0;
+        border-radius: 4px;
+        background: white;
+      }
+      .icon-combobox:focus-within {
+        outline: 2px solid #4e9bd7;
+        outline-offset: 1px;
+      }
+      .dialog-body .icon-combobox input {
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        padding: 9px 0;
+      }
+      .icon-combobox .glyph {
+        flex-shrink: 0;
+      }
+      .icon-combobox .action {
+        padding: 8px 10px;
+      }
+      .dialog-foot {
+        justify-content: end;
+        gap: 8px;
+        border: 0;
+        border-top: 1px solid #e3e9ed;
+      }
+      .icon-options {
+        display: none;
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        top: calc(100% + 4px);
+        max-height: 180px;
+        overflow: auto;
+        border: 1px solid #d5e0e8;
+        border-radius: 4px;
+        background: white;
+        box-shadow: 0 4px 12px #00000022;
+      }
+      .icon-options.open {
+        display: block;
+      }
+      .icon-option {
+        display: flex;
+        width: 100%;
+        gap: 10px;
+        align-items: center;
+        padding: 8px;
+        background: white;
+        border: 0;
+        text-align: left;
+      }
+      .icon-option:hover {
+        background: #eaf3f9;
+      }
+      .sample {
+        color: #7a5a00;
+        background: #fff3d4;
+        border-radius: 3px;
+        padding: 2px 6px;
+        font-size: 11px;
+        font-weight: 700;
+        vertical-align: middle;
+      }
+      :root {
+        --primary: #086bb0;
+        --surface: #fff;
+        --page: #f1f1f1;
+        --text: #14171d;
+        --muted: #585d65;
+        --border: #d6d6d6;
+        --danger: #e01f45;
+      }
+      .review {
+        padding-block: 20px;
+      }
+      .review nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 12px;
+      }
+      .notice {
+        padding: 12px 16px;
+        background: #fff3d4;
+        border: 1px solid #dacda8;
+        border-radius: 4px;
+        margin: 14px 0;
+      }
+      .scope-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .badge {
+        display: inline-block;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--surface);
+        padding: 3px 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .preview-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 16px;
+        padding: 14px 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-top: 18px;
+      }
+      .preview-controls label {
+        display: grid;
+        gap: 4px;
+        font-size: 12px;
+      }
+      .preview-controls .check-label {
+        display: flex;
+        align-items: center;
+        padding-bottom: 8px;
+      }
+      select,
+      textarea {
+        font: inherit;
+      }
+      .preview-controls select,
+      .scope-filter select {
+        border: 1px solid #aebfcb;
+        background: var(--surface);
+        border-radius: 4px;
+        padding: 8px;
+      }
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.48;
+      }
+      .rail {
+        padding: 16px 10px;
+      }
+      .rail-item {
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        font: inherit;
+        line-height: 1.4;
+        padding: 10px 9px;
+        border-radius: 4px;
+      }
+      .rail-item:hover {
+        background: #f1f1f1;
+      }
+      .rail-item[aria-current="page"] {
+        color: #0067ac;
+        background: #e7f2fa;
+        font-weight: 600;
+      }
+      .rail small {
+        display: block;
+        margin: 16px 8px;
+        color: var(--muted);
+      }
+      .mobile-pages {
+        display: none;
+      }
+      .toolbar {
+        flex-wrap: nowrap;
+      }
+      .toolbar .search {
+        flex: 0 1 270px;
+        min-width: 90px;
+      }
+      .toolbar-links {
+        margin-right: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .link-button {
+        border: 0;
+        background: none;
+        color: #0067ac;
+        padding: 4px 2px;
+        text-decoration: underline;
+        font: inherit;
+        text-align: left;
+      }
+      .row-action {
+        border: 0;
+        background: none;
+        color: #24465f;
+        padding: 4px 6px;
+        font-size: 12px;
+      }
+      .row-action.danger {
+        color: var(--danger);
+      }
+      .section-note {
+        margin: 8px 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .scope-filter {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .scope-filter label {
+        font-weight: 600;
+      }
+      .selected-row td {
+        background: #e8f3fb;
+      }
+      .detail-context {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        margin: 6px 0 12px;
+        color: var(--muted);
+      }
+      .state-panel {
+        padding: 40px 18px;
+        text-align: center;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+      .state-panel h3 {
+        margin-top: 0;
+      }
+      .state-panel p {
+        color: var(--muted);
+      }
+      .page-requirements {
+        padding: 16px;
+        margin-top: 24px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+      }
+      .page-requirements h3 {
+        margin: 0 0 8px;
+      }
+      .page-requirements ul {
+        margin: 6px 0 16px;
+        padding-left: 20px;
+      }
+      .page-requirements li {
+        margin: 5px 0;
+      }
+      .page-requirements code,
+      code {
+        overflow-wrap: anywhere;
+      }
+      .review-section {
+        padding: 22px 24px;
+        margin: 18px 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        scroll-margin-top: 15px;
+      }
+      .review-section h2 {
+        margin: 0 0 8px;
+        font-size: 21px;
+      }
+      .review-section h3 {
+        margin: 20px 0 8px;
+        font-size: 16px;
+      }
+      .review-table-wrap {
+        overflow: auto;
+      }
+      .review-table {
+        min-width: 900px;
+        font-size: 13px;
+      }
+      .review-table th,
+      .review-table td {
+        vertical-align: top;
+      }
+      .review-table th {
+        position: static;
+      }
+      .review-table td:first-child {
+        font-weight: 600;
+      }
+      .review-table p {
+        margin: 5px 0;
+      }
+      .ac-card {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 16px;
+        margin: 12px 0;
+      }
+      .ac-card h3 {
+        margin: 0 0 6px;
+      }
+      .ac-card p {
+        margin: 7px 0;
+      }
+      .ac-card .evidence {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .status-pending {
+        color: #775500;
+        background: #fff3d4;
+        border-color: #dacda8;
+      }
+      .review-section details {
+        border-top: 1px solid var(--border);
+        margin-top: 16px;
+        padding-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .checklist {
+        display: grid;
+        gap: 9px;
+        margin-top: 14px;
+      }
+      .checklist label {
+        display: flex;
+        gap: 8px;
+        align-items: start;
+      }
+      #review-status {
+        min-height: 24px;
+        color: #005b50;
+        font-weight: 600;
+        margin: 10px 0;
+      }
+      #record-dialog {
+        width: min(610px, calc(100vw - 32px));
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      #record-fields {
+        display: grid;
+        gap: 14px;
+      }
+      #record-fields select,
+      #record-fields textarea {
+        width: 100%;
+        border: 1px solid #b5c5d0;
+        border-radius: 4px;
+        padding: 9px;
+        background: var(--surface);
+      }
+      #record-fields .checkbox-field {
+        display: flex;
+        align-items: center;
+      }
+      #record-fields .checkbox-field input {
+        width: auto;
+      }
+      #record-fields textarea {
+        resize: vertical;
+        font:
+          12px/1.5 Consolas,
+          monospace;
+      }
+      .form-error {
+        padding: 10px 12px;
+        border: 1px solid var(--danger);
+        border-radius: 4px;
+        background: #ffe4e3;
+        color: #550300;
+      }
+      .form-warning {
+        padding: 10px 12px;
+        border: 1px solid #dacda8;
+        border-radius: 4px;
+        background: #fff3d4;
+      }
+      .dialog-body pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 0;
+        font-size: 12px;
+      }
+      .dialog-body p {
+        margin: 0;
+      }
+      @media (max-width: 1100px) {
+        .prototype {
+          grid-template-columns: 215px minmax(0, 1fr);
+        }
+        .main {
+          padding: 20px 16px;
+        }
+        .toolbar-links {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 760px) {
+        .prototype {
+          grid-template-columns: 1fr;
+        }
+        .mobile-pages {
+          display: grid;
+          gap: 5px;
+          width: 100%;
+        }
+        .mobile-pages select {
+          width: 100%;
+        }
+        .toolbar-links {
+          display: none;
+        }
+        .toolbar .search {
+          flex: 1 1 auto;
+        }
+        .review-section {
+          padding: 18px 14px;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 12px;
+        }
+        .prototype {
+          grid-template-columns: 1fr;
+        }
+        .rail {
+          display: none;
+        }
+        .main {
+          padding: 18px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="review">
+      <h1>FO-4079: all eight OPS configuration pages</h1>
+      <p>
+        Acceptance-led design review. Synthetic data only. This is not the
+        application or acceptance sign-off.
+      </p>
+      <nav aria-label="Review sections">
+        <a href="#designs">Page mockups</a
+        ><a href="#acceptance">Six acceptance criteria</a
+        ><a href="#page-scope">All-page scope</a
+        ><a href="#delivery-gates">Delivery and verification</a
+        ><a href="#feedback">Feedback</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <h2>The full Jira scope, not just the icon search</h2>
+        <p>
+          Use the configuration rail to review all eight proposed embedded
+          pages, their editors, lookups, defaults and child grids. Each page
+          includes its required behavior, access rules, contract work and
+          remaining verification.
+        </p>
+        <div class="scope-summary">
+          <span class="badge">8 pages</span
+          ><span class="badge">6 Jira acceptance criteria</span
+          ><span class="badge">2 parent / child workflows</span
+          ><span class="badge status-pending"
+            >Design review - not implementation completion</span
+          >
+        </div>
+        <div class="notice">
+          <strong>Important:</strong> the static HTML illustrates Stratus-style
+          patterns; it does not run Angular or call ServiceStack. Permission,
+          error and write examples are simulations. The current-layout
+          comparison is grounded in the supplied screenshots for the icon page
+          only; the other seven designs are grounded in the legacy source and
+          require approval.
+        </div>
+        <div
+          class="choices"
+          id="icon-design-choices"
+          aria-label="Icon page design comparison"
+        >
+          <button
+            class="choice"
+            type="button"
+            id="current"
+            aria-pressed="false"
+          >
+            Current layout
+          </button>
+          <button
+            class="choice"
+            type="button"
+            id="proposed"
+            aria-pressed="true"
+          >
+            Proposed search improvements
+          </button>
+        </div>
+      </section>
+      <section
+        class="preview-controls"
+        id="designs"
+        aria-label="Mockup scenarios, not application controls"
+      >
+        <label class="mobile-pages"
+          >Page<select
+            id="mobile-page"
+            data-testid="review-mobile-page"
+          ></select
+        ></label>
+        <label
+          >Preview state<select id="preview-state" data-testid="review-state">
+            <option value="ready">Ready</option>
+            <option value="loading">Loading</option>
+            <option value="empty">Empty</option>
+            <option value="error">Load error</option>
+            <option value="denied">No page access</option>
+          </select></label
+        >
+        <label
+          >Operation permissions (simulated)<select
+            id="preview-permission"
+            data-testid="review-permission"
+          >
+            <option value="full">All shown operations, including System</option>
+            <option value="no-system">
+              No System permission (icon writes disabled)
+            </option>
+            <option value="readonly">Read-only</option>
+          </select></label
+        >
+        <label class="check-label"
+          ><input id="preview-audit" type="checkbox" checked /> Audit permission
+          (simulated)</label
+        >
+        <label
+          >Next save / delete response<select id="preview-response">
+            <option value="success">Success</option>
+            <option value="validation">Server validation refusal</option>
+            <option value="denied">Server permission refusal</option>
+            <option value="delete-refused">Delete refused by server</option>
+          </select></label
+        >
+      </section>
+      <p id="review-status" role="status" aria-live="polite"></p>
+      <section class="prototype" aria-label="Illustrative configuration page">
+        <aside class="rail" aria-label="Configuration navigation">
+          <div class="rail-search">⌕ &nbsp; Search configuration</div>
+          <div class="rail-title">OPS Screen &nbsp;⌄</div>
+          <nav id="page-nav" aria-label="All eight FO-4079 pages"></nav>
+          <small
+            >All page data and identities are synthetic. Sample changes reset
+            when you reload.</small
+          >
+        </aside>
+        <div class="main">
+          <h2>
+            <span id="page-title">OPS Product Category Icons</span>
+            <span class="sample">MOCKUP</span>
+          </h2>
+          <p class="subtitle" id="page-subtitle">Aviate Administration data</p>
+          <div class="toolbar-links">
+            <button class="link-button" id="classic-fallback" type="button">
+              Classic fallback - retained until live verification
+            </button>
+          </div>
+          <div id="review-page-state" class="state-panel" hidden></div>
+          <div id="review-workspace">
+            <div id="icons-view">
+              <section class="section">
+                <h3>Product OPS Categories</h3>
+                <div class="card">
+                  <div class="toolbar">
+                    <span class="toolbar-links proposal-only"
+                      ><button
+                        class="link-button"
+                        type="button"
+                        data-export="categories"
+                      >
+                        Download to Excel
+                      </button></span
+                    >
+                    <label class="search proposal-only"
+                      >⌕
+                      <input
+                        id="category-search"
+                        type="search"
+                        placeholder="Search categories"
+                        aria-label="Search categories"
+                    /></label>
+                    <button class="primary" type="button" id="add-category">
+                      ＋ Add new
+                    </button>
+                  </div>
+                  <div class="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>Preview</th>
+                          <th>Icon</th>
+                          <th>Sort index</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="categories"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+              <p class="section-note proposal-only">
+                <button
+                  type="button"
+                  class="link-button"
+                  id="product-assignment"
+                >
+                  Setup products with OPS categories and icons
+                </button>
+                - existing, independently authorized workflow; not a new product
+                editor.
+              </p>
+              <section class="section">
+                <h3>Icons</h3>
+                <div class="card">
+                  <div class="toolbar">
+                    <span class="toolbar-links proposal-only"
+                      ><button
+                        class="link-button"
+                        type="button"
+                        data-export="icons"
+                      >
+                        Download to Excel
+                      </button>
+                      <a
+                        class="link-button"
+                        href="https://pictogrammers.github.io/@mdi/font/7.3.67/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Material Design Icons</a
+                      ></span
+                    >
+                    <label class="search proposal-only"
+                      >⌕
+                      <input
+                        id="icon-search"
+                        type="search"
+                        placeholder="Search icons"
+                        aria-label="Search icons"
+                    /></label>
+                    <button class="primary" type="button" id="add-icon">
+                      ＋ Add new
+                    </button>
+                  </div>
+                  <div class="table-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Preview</th>
+                          <th>Description</th>
+                          <th>Font ligature</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="icons"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div id="native-page" hidden></div>
+          </div>
+          <section
+            class="page-requirements"
+            id="page-requirements"
+            aria-label="Requirements for the selected page"
+          ></section>
+        </div>
+      </section>
+      <section class="review-section" id="acceptance">
+        <h2>The six acceptance criteria</h2>
+        <p>
+          These are the delivery requirements from
+          <a
+            href="https://campsys.atlassian.net/browse/FO-4079"
+            target="_blank"
+            rel="noopener noreferrer"
+            >FO-4079</a
+          >, not features that a static mockup can certify. Each criterion below
+          says what the design covers and what still needs implementation or
+          evidence.
+        </p>
+        <div id="acceptance-cards"></div>
+      </section>
+      <section class="review-section" id="page-scope">
+        <h2>All eight pages: scope and legacy parity</h2>
+        <p>
+          The existing generic renderer's read-only label is not a decision to
+          remove legacy write capabilities. Final controls must follow verified
+          server capabilities, including different permissions for child grids
+          and icon records.
+        </p>
+        <div class="review-table-wrap">
+          <table class="review-table">
+            <thead>
+              <tr>
+                <th>Page / legacy reference</th>
+                <th>Required data and workflows</th>
+                <th>Defaults, validation and access</th>
+                <th>Mockup / delivery status</th>
+              </tr>
+            </thead>
+            <tbody id="scope-rows"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Source basis and unresolved parity checks</summary>
+          <p>
+            Reviewed the eight classic ASPX pages, their page links and table
+            editors; the relevant repositories and table/entity operation
+            behaviors; the existing category/icon loader and mutator; and the
+            reviewed configuration inventory. The user-supplied screenshots
+            establish the icon page's current stacked layout and editor, not the
+            other seven pages' deployed appearance.
+          </p>
+          <p>
+            <strong>Still to verify, not guessed:</strong> effective
+            add/edit/delete/audit capabilities for representative roles; exact
+            field lengths and numeric ranges from the mappings; all
+            relationship-specific deletion outcomes; lookup administration/FBO
+            scope; legacy default/warning presentation and export permissions;
+            and live persistence. The native implementation must resolve these
+            before acceptance. Preset JSON in this mockup is illustrative, not
+            the production filter schema.
+          </p>
+        </details>
+      </section>
+      <section class="review-section" id="delivery-gates">
+        <h2>Implementation and verification still required</h2>
+        <div class="notice">
+          <strong>Actual status:</strong> only a partial icon-page
+          implementation exists locally. The latest independent offline QA still
+          fails the application's search/Add new alignment (the controls wrap).
+          The selected icon-prefix omission is fixed in the tested sample flow.
+          The other seven native pages, purpose-built contract wiring and
+          complete acceptance evidence remain outstanding. This mockup is not a
+          claim that those items are complete.
+        </div>
+        <h3>Purpose-built ServiceStack boundaries</h3>
+        <p>
+          DTOs belong in <code>FboOne.ServiceModel</code>. The table below
+          defines responsibilities, not invented or already-deployed route
+          names. Reuse correct existing business logic without routing these
+          pages through <code>FboConfigurationDataProvider</code> reflection or
+          <code>FboConfigurationHtmlParser</code> scraping.
+        </p>
+        <div class="review-table-wrap">
+          <table class="review-table">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>Required read / lookup contract</th>
+                <th>Required mutation / related contract</th>
+              </tr>
+            </thead>
+            <tbody id="contract-rows"></tbody>
+          </table>
+        </div>
+        <h3>Release gates for every page</h3>
+        <div class="checklist">
+          <label
+            ><input type="checkbox" /> Embedded native Angular view opens from
+            its existing authorized configuration rail item; no generic-grid or
+            ASPX replacement masquerading as native.</label
+          >
+          <label
+            ><input type="checkbox" /> Purpose-built typed requests/responses
+            for reads and allowed writes; dedicated lookups; no reflection or
+            HTML scraping; generated frontend contracts updated through the
+            generator.</label
+          >
+          <label
+            ><input type="checkbox" /> Server checks menu access, entity
+            operation, record and child-parent ownership, current user, FBO and
+            administration scope on every relevant request; reject forged or
+            stale IDs.</label
+          >
+          <label
+            ><input type="checkbox" /> Verify all required fields, mapping
+            length limits, numeric parsing/ranges, referenced records, duplicate
+            policy, warnings and relationship-specific deletion rules against
+            legacy behavior.</label
+          >
+          <label
+            ><input type="checkbox" /> Preserve defaults, ordering, child-grid
+            selection, deep copy, validation messages, conditional history and
+            independently authorized linked workflows; verify classic export
+            parity.</label
+          >
+          <label
+            ><input type="checkbox" /> Loading, empty, retryable error, denied
+            access, permission-restricted actions, keyboard/focus, small-screen
+            layout and long values checked against real Stratus
+            components.</label
+          >
+          <label
+            ><input type="checkbox" /> Vitest component and service specs cover
+            behavior/errors/permissions; MSTest covers new backend services and
+            boundary rules; labels use constants/LabelService.</label
+          >
+          <label
+            ><input type="checkbox" /> Independent QA and live verification in
+            an authorized isolated environment prove persistence, authorization,
+            audit and parity; sanitize and label screenshot pairs Before and
+            After.</label
+          >
+          <label
+            ><input type="checkbox" /> Keep each classic fallback reachable
+            until its native replacement is live-verified. No merge, app
+            deployment or shared-environment change is authorized by this
+            review.</label
+          >
+        </div>
+        <p class="section-note">
+          The checkboxes are a local review aid only. They are not persisted,
+          shared completion tracking, test results or acceptance approval.
+        </p>
+      </section>
+      <section class="poll" id="feedback">
+        <h2>Team feedback</h2>
+        <p>
+          Review all eight pages and the acceptance scope above. The existing
+          poll below is
+          <strong>only about the icon-page search proposal</strong>; it does not
+          approve the other seven designs or sign off the Jira acceptance
+          criteria.
+        </p>
+        <iframe
+          src="https://strawpoll.com/r/8Lo2Bef4?embed=1&amp;transparent=1"
+          title="OPS icon configuration design feedback poll"
+          loading="lazy"
+        ></iframe>
+        <p class="poll-note">
+          If the poll does not load,
+          <a
+            href="https://strawpoll.com/r/8Lo2Bef4"
+            target="_blank"
+            rel="noopener noreferrer"
+            >open the poll</a
+          >.
+          <a
+            href="https://strawpoll.com/r/8Lo2Bef4/results"
+            target="_blank"
+            rel="noopener noreferrer"
+            >View results</a
+          >.
+        </p>
+        <p class="poll-note">
+          Sample icons: Material Design Icons by Pictogrammers and Material
+          Icons by Google, under the
+          <a
+            href="https://www.apache.org/licenses/LICENSE-2.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Apache License 2.0</a
+          >.
+        </p>
+      </section>
+    </main>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <div class="dialog-head">
+        <h3 id="editor-title">Edit Product OPS Categories</h3>
+        <button class="action" id="close" type="button" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div id="category-error" class="form-error" role="alert" hidden></div>
+        <label>Name <input id="name" type="text" required /></label>
+        <div class="icon-field">
+          <span id="icon-field-label">Icon</span>
+          <div class="icon-control proposal-only">
+            <div class="icon-combobox">
+              <span id="selected-icon" class="glyph" aria-hidden="true"></span>
+              <input
+                id="icon-picker"
+                autocomplete="off"
+                type="text"
+                role="combobox"
+                aria-labelledby="icon-field-label"
+                aria-autocomplete="list"
+                aria-controls="icon-options"
+                aria-expanded="false"
+              />
+              <button
+                type="button"
+                class="action"
+                id="icon-toggle"
+                aria-label="Show icons"
+                aria-controls="icon-options"
+              >
+                ⌄
+              </button>
+            </div>
+            <div
+              id="icon-options"
+              class="icon-options"
+              role="listbox"
+              aria-label="Available icons"
+            ></div>
+          </div>
+          <select
+            id="icon-select"
+            class="current-only"
+            aria-labelledby="icon-field-label"
+            hidden
+          ></select>
+        </div>
+        <label
+          >Sort index
+          <input
+            id="sort-index"
+            type="number"
+            step="1"
+            min="-2147483648"
+            max="2147483647"
+            required
+        /></label>
+        <small
+          >Changes in this illustration stay in your browser and never affect
+          the application.</small
+        >
+      </div>
+      <div class="dialog-foot">
+        <button class="secondary" id="cancel" type="button">Cancel</button
+        ><button class="primary" id="apply" type="button">Apply</button>
+      </div>
+    </dialog>
+    <dialog id="record-dialog" aria-labelledby="record-title">
+      <form id="record-form">
+        <div class="dialog-head">
+          <h3 id="record-title"></h3>
+          <button
+            class="action"
+            id="record-close"
+            type="button"
+            aria-label="Close dialog"
+          >
+            ×
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div id="record-error" class="form-error" role="alert" hidden></div>
+          <div
+            id="record-warning"
+            class="form-warning"
+            role="status"
+            hidden
+          ></div>
+          <div id="record-fields"></div>
+          <p class="section-note">
+            Sample interaction only. No application request is sent.
+          </p>
+        </div>
+        <div class="dialog-foot">
+          <button class="secondary" id="record-cancel" type="button">
+            Cancel</button
+          ><button class="primary" id="record-apply" type="submit">
+            Apply
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      const svg = (viewBox, path) =>
+        `<svg viewBox="${viewBox}" aria-hidden="true"><path d="${path}"></path></svg>`;
+      const iconData = [
+        {
+          description: "Airplane Alert",
+          ligature: "mdi mdi-airplane-alert",
+          glyph: svg(
+            "0 0 24 24",
+            "M17.56 3.91C18.15 4.5 18.15 5.45 17.56 6.03L13.67 9.92L15.79 19.11L14.38 20.53L10.5 13.1L6.6 17L6.96 19.47L5.89 20.53L4.13 17.35L.944 15.58L2 14.5L4.5 14.87L8.37 11L.944 7.09L2.36 5.68L11.55 7.8L15.44 3.91C16 3.33 17 3.33 17.56 3.91M20 7V13H22V7H20M20 17H22V15H20V17Z",
+          ),
+        },
+        {
+          description: "Taxi",
+          ligature: "local_taxi",
+          glyph: svg(
+            "0 -960 960 960",
+            "M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h100v-80h240v80h100q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm68 240q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z",
+          ),
+        },
+        {
+          description: "Account balance",
+          ligature: "account_balance",
+          glyph: svg(
+            "0 -960 960 960",
+            "M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-120v-80h800v80H80Zm600-160v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Zm178-80h444L480-830 258-720Z",
+          ),
+        },
+        {
+          description: "Assignment",
+          ligature: "assignment",
+          glyph: svg(
+            "0 -960 960 960",
+            "M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Z",
+          ),
+        },
+        {
+          description: "Cancel",
+          ligature: "cancel",
+          glyph: svg(
+            "0 -960 960 960",
+            "m336-280 144-144 144 144 56-56-144-144 144-144-56-56-144 144-144-144-56 56 144 144-144 144 56 56ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Z",
+          ),
+        },
+      ];
+      const categoryData = [
+        { name: "Airplane Alert", icon: 0, sort: 0 },
+        { name: "Taxi", icon: 1, sort: 1 },
+        { name: "Account", icon: 2, sort: 2 },
+        { name: "Assignments", icon: 3, sort: 3 },
+        { name: "Cancel", icon: 4, sort: 4 },
+      ];
+      const el = (id) => document.getElementById(id);
+      let proposed = true;
+      let editing = null;
+      let selectedIcon = null;
+      const label = (icon) => `${icon.description} (${icon.ligature})`;
+      const safeText = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      const actions = (index, category) => {
+        const section = category ? "categories" : "icons";
+        const writable = window.reviewCanWrite
+          ? window.reviewCanWrite(section)
+          : true;
+        const audit = el("preview-audit").checked;
+        return `<span class="actions"><button type="button" class="action" ${category ? `data-edit="${index}"` : `data-icon-edit="${index}"`} ${writable ? "" : "disabled"} aria-label="Edit">✎</button><button type="button" class="action" data-icon-history="${index}" data-icon-section="${section}" ${audit ? "" : "disabled"} aria-label="History">◷</button><button type="button" class="action" data-icon-delete="${index}" data-icon-section="${section}" ${writable ? "" : "disabled"} aria-label="Delete">▤</button></span>`;
+      };
+      function render() {
+        const catSearch = proposed
+          ? el("category-search").value.trim().toLowerCase()
+          : "";
+        const iconSearch = proposed
+          ? el("icon-search").value.trim().toLowerCase()
+          : "";
+        const cats = categoryData
+          .map((item, index) => ({ item, index }))
+          .filter(({ item }) =>
+            `${item.name} ${label(iconData[item.icon])} ${item.sort}`
+              .toLowerCase()
+              .includes(catSearch),
+          )
+          .sort(
+            (a, b) =>
+              a.item.sort - b.item.sort ||
+              a.item.name.localeCompare(b.item.name),
+          );
+        const icons = iconData
+          .filter((item) =>
+            `${item.description} ${item.ligature}`
+              .toLowerCase()
+              .includes(iconSearch),
+          )
+          .sort((a, b) => a.description.localeCompare(b.description));
+        const emptyPreview = el("preview-state").value === "empty";
+        el("categories").innerHTML =
+          (emptyPreview ? [] : cats)
+            .map(
+              ({ item, index }) =>
+                `<tr><td>${safeText(item.name)}</td><td><span class="glyph" aria-hidden="true">${iconData[item.icon].glyph}</span></td><td class="code">${safeText(label(iconData[item.icon]))}</td><td>${item.sort}</td><td>${actions(index, true)}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td class="empty" colspan="5">No matching records.</td></tr>';
+        el("icons").innerHTML =
+          (emptyPreview ? [] : icons)
+            .map(
+              (item) =>
+                `<tr><td><span class="glyph" aria-hidden="true">${item.glyph}</span></td><td>${safeText(item.description)}</td><td class="code">${safeText(item.ligature)}</td><td>${actions(iconData.indexOf(item), false)}</td></tr>`,
+            )
+            .join("") ||
+          '<tr><td class="empty" colspan="4">No matching records.</td></tr>';
+        el("add-category").disabled = window.reviewCanWrite
+          ? !window.reviewCanWrite("categories")
+          : false;
+        el("add-icon").disabled = window.reviewCanWrite
+          ? !window.reviewCanWrite("icons")
+          : false;
+      }
+      function setView(value) {
+        proposed = value;
+        el("current").setAttribute("aria-pressed", String(!value));
+        el("proposed").setAttribute("aria-pressed", String(value));
+        document.querySelectorAll(".proposal-only").forEach((node) => {
+          node.hidden = !value;
+          node.style.display = value ? "" : "none";
+        });
+        document.querySelectorAll(".current-only").forEach((node) => {
+          node.hidden = value;
+        });
+        render();
+      }
+      function closeOptions() {
+        el("icon-options").classList.remove("open");
+        el("icon-picker").setAttribute("aria-expanded", "false");
+      }
+      function showOptions(showAll = false) {
+        const query = showAll
+          ? ""
+          : el("icon-picker").value.trim().toLowerCase();
+        const options = iconData
+          .map((item, index) => ({ item, index }))
+          .filter(
+            ({ item }) => !query || label(item).toLowerCase().includes(query),
+          );
+        el("icon-options").innerHTML =
+          options
+            .map(
+              ({ item, index }) =>
+                `<button type="button" class="icon-option" role="option" data-icon="${index}"><span class="glyph" aria-hidden="true">${item.glyph}</span><span>${safeText(label(item))}</span></button>`,
+            )
+            .join("") || '<div class="empty">No matching icons.</div>';
+        el("icon-options").classList.add("open");
+        el("icon-picker").setAttribute("aria-expanded", "true");
+      }
+      el("current").addEventListener("click", () => setView(false));
+      el("proposed").addEventListener("click", () => setView(true));
+      el("category-search").addEventListener("input", render);
+      el("icon-search").addEventListener("input", render);
+      function openCategory(index) {
+        if (window.reviewCanWrite && !window.reviewCanWrite("categories"))
+          return;
+        editing = index;
+        const item = categoryData[index];
+        selectedIcon = item ? item.icon : null;
+        el("editor-title").textContent = item
+          ? "Edit Product OPS Category"
+          : "Add Product OPS Category";
+        el("category-error").hidden = true;
+        el("name").value = item ? item.name : "";
+        el("sort-index").value = item ? item.sort : 0;
+        el("icon-picker").value =
+          selectedIcon === null ? "" : label(iconData[selectedIcon]);
+        el("selected-icon").innerHTML =
+          selectedIcon === null ? "" : iconData[selectedIcon].glyph;
+        el("icon-select").innerHTML =
+          '<option value="">Select an icon</option>' +
+          iconData
+            .map(
+              (icon, optionIndex) =>
+                `<option value="${optionIndex}">${safeText(label(icon))}</option>`,
+            )
+            .join("");
+        el("icon-select").value =
+          selectedIcon === null ? "" : String(selectedIcon);
+        closeOptions();
+        el("editor").showModal();
+      }
+      el("categories").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-edit]");
+        if (button && !button.disabled)
+          openCategory(Number(button.dataset.edit));
+      });
+      el("add-category").addEventListener("click", () =>
+        openCategory(categoryData.length),
+      );
+      el("icon-picker").addEventListener("focus", () => {
+        if (proposed) {
+          el("icon-picker").select();
+          showOptions(true);
+        }
+      });
+      el("icon-picker").addEventListener("input", () => {
+        selectedIcon = null;
+        el("selected-icon").innerHTML = "";
+        showOptions();
+      });
+      el("icon-picker").addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          showOptions(selectedIcon !== null);
+          el("icon-options").querySelector("button")?.focus();
+        } else if (
+          event.key === "Escape" &&
+          el("icon-options").classList.contains("open")
+        ) {
+          event.preventDefault();
+          closeOptions();
+        }
+      });
+      el("icon-toggle").addEventListener("mousedown", (event) =>
+        event.preventDefault(),
+      );
+      el("icon-toggle").addEventListener("click", () => {
+        if (el("icon-options").classList.contains("open")) closeOptions();
+        else showOptions(true);
+      });
+      el("icon-select").addEventListener("change", () => {
+        selectedIcon =
+          el("icon-select").value === ""
+            ? null
+            : Number(el("icon-select").value);
+      });
+      el("icon-options").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-icon]");
+        if (!button) return;
+        selectedIcon = Number(button.dataset.icon);
+        el("icon-picker").value = label(iconData[selectedIcon]);
+        el("selected-icon").innerHTML = iconData[selectedIcon].glyph;
+        closeOptions();
+        el("icon-toggle").focus();
+      });
+      el("editor").addEventListener("click", (event) => {
+        if (!event.target.closest(".icon-control")) closeOptions();
+      });
+      ["close", "cancel"].forEach((id) =>
+        el(id).addEventListener("click", () => el("editor").close()),
+      );
+      el("apply").addEventListener("click", () => {
+        const showError = (text) => {
+          el("category-error").textContent = text;
+          el("category-error").hidden = false;
+        };
+        if (!el("name").reportValidity() || !el("sort-index").reportValidity())
+          return;
+        if (editing === null || selectedIcon === null) {
+          showError(
+            "Select an icon from the list. Typed search text alone is not a selection.",
+          );
+          return;
+        }
+        if (
+          categoryData.some(
+            (item, index) =>
+              index !== editing &&
+              item.name.toLowerCase() === el("name").value.trim().toLowerCase(),
+          )
+        ) {
+          showError("A Product OPS category with this name already exists.");
+          return;
+        }
+        if (window.reviewResponseError) {
+          const error = window.reviewResponseError(false);
+          if (error) {
+            showError(error);
+            return;
+          }
+        }
+        categoryData[editing] = {
+          name: el("name").value.trim(),
+          icon: selectedIcon,
+          sort: Number(el("sort-index").value),
+        };
+        el("editor").close();
+        render();
+        el("review-status").textContent =
+          "Sample category applied in this browser only; no application data changed.";
+      });
+      el("icon-select").innerHTML = iconData
+        .map(
+          (item, index) => `<option value="${index}">${label(item)}</option>`,
+        )
+        .join("");
+      setView(true);
+    </script>
+    <script>
+      (() => {
+        "use strict";
+        const $ = (id) => document.getElementById(id);
+        const esc = (value) =>
+          String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[char],
+          );
+        const pages = [
+          {
+            id: "icons",
+            title: "OPS Product Category Icons",
+            legacy: "adminproductopscategory.aspx",
+            subtitle: "Product OPS categories and the shared icon catalog",
+            tables: [],
+            fields:
+              "Categories: Name, Preview, Icon, Sort index. Icons: Preview, Description, Font ligature. Existing row actions on both.",
+            behavior: [
+              "Keep the two stacked, independently scrollable tables and the existing category editor. Add and edit categories and icons, conditional history and confirmed delete.",
+              "Category sort index defaults to 0; order by sort index then name. Icons order by description. Classic editors use a page size of 20.",
+              "User-requested enhancement: each search immediately left of Add new; one searchable Icon field with its selected glyph and glyph-rich options. Preserve both Material ligatures and MDI class strings.",
+              "Preserve both Excel downloads, the MDI catalog link and the independently authorized product-assignment workflow; leave the classic paths reachable while parity is pending.",
+            ],
+            validation:
+              "Required category name, existing selected icon and whole-number sort index; category-name duplicate refusal in the dedicated mutator. Icon description/ligature required there. Preserve identifiers; verify exact limits, reference/deletion constraints and actual rendered fonts.",
+            access:
+              "Page: Product.Admin. Category and icon entity operations are checked separately; icon operations require System in the current behavior map. Audit is separately authorized. Product assignment has its own product-edit/FBO gate.",
+            read: "Reuse the dedicated category/icon repository loader and icon lookup semantics behind typed page requests/responses.",
+            write:
+              "Typed category and icon mutations; independently authorized audit; preserve exports and product-assignment entry point. The current generic URL/section/dictionary wire contract is not full typed-endpoint acceptance.",
+            sources:
+              "AdminProductOpsCategory.aspx; ProductOpsCategoryTableEditor; IconTableEditor; FboConfigurationService; PageLinks; TableDictionaryEntryBehaviors.",
+            status:
+              "Interactive mockup. Partial local application slice; QA alignment defect and typed-contract/live-parity work remain.",
+          },
+          {
+            id: "multiple-fbos",
+            title: "OPS View For Multiple FBOs",
+            legacy: "AdminOpsFboLocationSets.aspx",
+            subtitle:
+              "Use FBO location groups to show orders for multiple locations on the OPS planboard",
+            tables: ["locationSets"],
+            fields:
+              "Name, FBO location group, Primary FBO location; group and FBO lookups.",
+            behavior: [
+              "List sets ordered by name; add/edit through the existing three-field semantics.",
+              "Use FBO-location-group and primary-location lookups; preserve the group navigation behavior.",
+              "A primary FBO must be a member of its selected group. Non-empty name is explicitly validated.",
+              "Keep operation and location checks independent: the group may contain several locations, each of which requires allowed scope.",
+            ],
+            validation:
+              "Non-empty name; valid group/location references; primary location belongs to the group. Verify required lookup presentation and all mapping limits, allowed-location scope and delete constraints.",
+            access:
+              "Page: FboLocation.Admin. Table operations use FboLocation operation permissions. Server must enforce current-user access and applicable FBO/administration scope, including locations inside a set.",
+            read: "Sets ordered by name; scoped group and primary-FBO lookups, including group membership data needed for valid selection.",
+            write:
+              "Create/update/delete set with membership validation and permitted references; separately authorized audit if available.",
+            sources:
+              "AdminOpsFboLocationSets.aspx; OpsFboLocationSetTableEditor; OpsFboLocationSetRepository; PageLinks.",
+            status: "Proposed native page, not implemented or live-verified.",
+          },
+          {
+            id: "presets",
+            title: "Preset OPS Filters",
+            legacy: "AdminOpsFilters.aspx",
+            subtitle:
+              "Manage saved OPS preset definitions without introducing a second filter builder",
+            tables: ["presets"],
+            fields:
+              "FBO and Name in the list; stored JSON in the editor, not a grid column. FBO scope selector and default-filter navigation.",
+            behavior: [
+              "Blank FBO scope shows the list; a selected FBO narrows by AppliesTo. Order by FBO then name.",
+              "Preserve the stored JSON exactly through the typed contract; no new query schema or invented visual filter builder.",
+              "The legacy page directs users to OPS Search / Save Filter to create filters and links to the default-filter page. Preserve that existing workflow.",
+              "The legacy editor also defines editable FBO/name/JSON fields. Effective Add/Edit/Delete capabilities must be verified, not inferred from its generic read-only label or explanatory text.",
+              "The repository has transactional preset deletion with role-access and user-default dependents; verify the native delete path uses the correct atomic policy.",
+            ],
+            validation:
+              "Valid permitted FBO, fields and stored definition; align JSON validation with the actual production schema. Do not lose role/default dependents or leave temporary unrestricted visibility during deletion.",
+            access:
+              "Page/table: OpsFilter behavior resolves to FrontOfficeOrder.Admin. Allowed preset use depends on role access; no access rows means unrestricted by preset role. FBO and administration checks remain server-side.",
+            read: "Preset list with FBO filter, full stored definition on demand, allowed FBO lookup and conditional operation capabilities.",
+            write:
+              "Only legacy-permitted add/edit/delete; atomic dependent handling; keep OPS Save Filter ownership and defaults/access navigation unchanged.",
+            sources:
+              "AdminOpsFilters.aspx; OpsFilterTableEditor; OpsFilterRepository; TableDictionaryEntryBehaviors; PageLinks.",
+            status:
+              "Proposed native page. Effective legacy write visibility and JSON contract require verification.",
+          },
+          {
+            id: "filter-access",
+            title: "OPS Filter Access",
+            legacy: "AdminOpsFilterAccess.aspx",
+            subtitle: "Associate preset OPS filters with roles",
+            tables: ["filterAccess"],
+            fields:
+              "Preset OPS filter and Role, both as lookups; preset and role navigation.",
+            behavior: [
+              "List mappings ordered by filter name then role. Add/edit/delete only with the corresponding server capability.",
+              "Preserve preset and role lookup/navigation semantics, using permitted data.",
+              "A preset with no role mappings is available to all otherwise-eligible users; a mapped preset is restricted to users with an allowed role.",
+              "Deleting the last access mapping can broaden visibility; the confirmation must make that effect reviewable without inventing a new access model.",
+            ],
+            validation:
+              "Validate record IDs, allowed filter/role references, scope and legacy duplicate/deletion rules. Do not trust labels or hidden controls as authorization.",
+            access:
+              "Page: OpsFilterAccess.Admin resolves to Role.Admin. Entity operations use Role with the requested operation. Audit remains conditional.",
+            read: "Access list ordered by filter/role; permitted preset and role lookups with unambiguous FBO labels.",
+            write:
+              "Typed access create/update/delete with role/preset ownership and operation checks; preserve empty-access-list semantics.",
+            sources:
+              "AdminOpsFilterAccess.aspx; OpsFilterAccessTableEditor; OpsFilterAccessRepository; OpsFilterRepository; TableDictionaryEntryBehaviors.",
+            status: "Proposed native page, not implemented or live-verified.",
+          },
+          {
+            id: "defaults",
+            title: "OPS Default Filter Per User/Fbo",
+            legacy: "AdminDefaultOpsFilter.aspx",
+            subtitle: "Assign a default OPS preset to a user at an FBO",
+            tables: ["defaultFilters"],
+            fields:
+              "User, FBO location and Preset OPS filter lookups; FBO scope selector.",
+            behavior: [
+              "Blank FBO scope shows the list; selected FBO narrows it. Order by user display name then FBO short name.",
+              "User, FBO and filter are mandatory in the repository save path.",
+              "The filter must belong to the same FBO as the assignment: this is a blocking error.",
+              "If the filter is not allowed for the selected user, preserve the repository warning rather than silently dropping it or changing it into a new blocking policy.",
+            ],
+            validation:
+              "Required existing user/FBO/preset references; matching FBO is an error; user/filter access mismatch is a warning. Verify duplicate-assignment constraints and server warning presentation.",
+            access:
+              "Page: Product.Admin. DefaultOpsFilter entity operations resolve separately to FrontOfficeOrder.Admin. These are not interchangeable. Apply allowed-user, FBO and administration scope on the server.",
+            read: "Assignments ordered by user/FBO; permitted users/FBOs/presets, scoped consistently with the assignment.",
+            write:
+              "Typed create/update/delete; enforce same-FBO rule and return warning details for user/filter mismatch; prevent forged cross-scope assignments.",
+            sources:
+              "AdminDefaultOpsFilter.aspx; DefaultOpsFilterTableEditor; DefaultOpsFilterRepository; PageLinks; TableDictionaryEntryBehaviors.",
+            status: "Proposed native page, not implemented or live-verified.",
+          },
+          {
+            id: "service-filters",
+            title: "OPS Services Filters",
+            legacy: "AdminOrderBrowseFilters.aspx",
+            subtitle:
+              "Service filters with a products grid scoped to the selected filter",
+            tables: ["serviceFilters", "serviceProducts"],
+            fields:
+              "Parent: Name, Sort index, FBO, Max hours before ETA. Child: Product and Ignore workflow state; parent is implicit.",
+            behavior: [
+              "FBO scope selector starts blank. Parents order by sort index then name. Explicit editor sort-index default is 0.",
+              "Select a parent to show only its products. Child add/edit/delete must bind to that parent; do not allow arbitrary parent IDs.",
+              "Child product is a required lookup. Ignore workflow state is a boolean. Child rows order by product code.",
+              "Copy is Add-permission-gated, gives a unique copy name, and copies child product rows as well as the parent.",
+              "Max hours before ETA is nullable decimal data, not an integer-only field. Preserve it without truncation.",
+            ],
+            validation:
+              "Name required; whole-number sort index; valid optional decimal hours; permitted FBO/product/parent references. Verify exact ranges, delete constraints and child operation permissions.",
+            access:
+              "Page: OrderBrowseFilter.Admin resolves to Product.Admin. Parent and child entity operations use Product operation permissions. Server verifies parent-child relationship and scope on every child request.",
+            read: "FBO-filtered parents, selected-parent products and allowed product/FBO lookups; independent parent/child capabilities.",
+            write:
+              "Typed parent/child CRUD and atomic deep copy with unique naming; parent-bound child IDs and legacy decimal/default behavior.",
+            sources:
+              "AdminOrderBrowseFilters.aspx; OrderBrowseFilterTableEditor; OrderBrowseFilterProductTableEditor; OrderBrowseFilterRepository.",
+            status:
+              "Proposed native parent/child page, not implemented or live-verified.",
+          },
+          {
+            id: "quick-products",
+            title: "Order Layout / Quick Products",
+            legacy: "AdminHandlingLayouts.aspx",
+            subtitle:
+              "Order screen layouts and their selected-layout quick-add products",
+            tables: ["layouts", "quickProducts"],
+            fields:
+              "Parent: Name. Child: Product, Product start transition, Sort index; parent layout is implicit.",
+            behavior: [
+              "List named layouts ordered by name. Select a layout to view its own quick-add products, ordered by sort index.",
+              "New child sort index defaults to 10. Product and product-start-transition lookups retain their existing semantics.",
+              "Copy is Add-permission-gated and clones the layout and its quick-add products under a unique copy name.",
+              "Duplicate quick products are rejected: with a start transition, compare that transition; without one, compare product within the selected layout.",
+              "Keep the existing FBO-location administration workflow for selecting the default product layout; this page does not introduce a new station-settings editor.",
+            ],
+            validation:
+              "Non-empty layout name; valid parent/product/start-transition references, integer sort index and duplicate rule. Verify nullable-product/start-transition combinations and mapping constraints before implementation.",
+            access:
+              "Page: HandlingLayout.Admin resolves to FboLocation.Admin. Layout and child operations use FboLocation operation permissions. Enforce child-parent ownership and scoped lookup access on the server.",
+            read: "Named layouts; selected-layout quick products; permitted product/start-transition lookups and conditional capabilities.",
+            write:
+              "Typed layout/child CRUD and deep copy; default sort index 10; duplicate validation; preserve existing default-layout assignment workflow.",
+            sources:
+              "AdminHandlingLayouts.aspx; HandlingLayoutTableEditor; HandlingLayoutQuickAddProductTableEditor; HandlingLayoutRepository; HandlingLayoutQuickAddProductRepository.",
+            status:
+              "Proposed native parent/child page, not implemented or live-verified.",
+          },
+          {
+            id: "browse-pages",
+            title: "OPS Browse Pages",
+            legacy: "admindefaultopslayouts.aspx",
+            subtitle: "Role-based default OPS browse layouts",
+            tables: ["browsePages"],
+            fields:
+              "Priority, Role and OPS layout type; role and layout-type lookups.",
+            behavior: [
+              "Order mappings by priority then role, preserving the legacy numeric priority semantics.",
+              "Existing layout types are Classic, Movements, Handlings and Services; use the authoritative lookup rather than free text.",
+              "The first role mapping in priority order determines the default; lower numeric priority wins in the current repository.",
+              "Preserve allowed CRUD and role lookup behavior. Do not invent a default priority or silently normalize conflicting mappings.",
+            ],
+            validation:
+              "Whole-number priority, existing permitted role/layout-type IDs and actual legacy uniqueness/deletion rules; verify exact mapping constraints.",
+            access:
+              "Page: Role.Admin. DefaultOpsLayout operations use Role with the corresponding operation. Keep server scope and audit checks independent.",
+            read: "Mappings ordered by priority/role; permitted role lookup and authoritative OPS-layout-type lookup.",
+            write:
+              "Typed mapping CRUD with exact priority semantics and verified role-mapping constraints.",
+            sources:
+              "AdminDefaultOpsLayouts.aspx; DefaultOpsLayoutTableEditor; DefaultOpsLayoutRepository; OpsLayoutTypeRepository; PageLinks.",
+            status: "Proposed native page, not implemented or live-verified.",
+          },
+        ];
+        const ac = [
+          [
+            "AC1 - Eight native embedded pages",
+            "Each page opens from the Aviate configuration rail as a native Angular embedded view, not the generic configurations-fbo grid.",
+            "The rail below contains all eight click-through designs, including their separate fields and workflows.",
+            "Implement and route every native Angular page; test deep linking and authorized rail navigation. A static HTML page does not satisfy this criterion.",
+          ],
+          [
+            "AC2 - Purpose-built ServiceStack contracts",
+            "Reads and writes use purpose-built ServiceStack endpoints with DTOs in FboOne.ServiceModel. No FboConfigurationDataProvider Table Editor reflection or FboConfigurationHtmlParser scraping for these pages.",
+            "Per-page read, lookup and mutation responsibilities are listed in the contract matrix. The existing icon loader can be reused, but its generic wire contract is still a gap.",
+            "Implement typed requests/responses and all permitted operations; trace actual network/service paths and test them. Do not claim that a dedicated loader alone proves compliance.",
+          ],
+          [
+            "AC3 - Server authorization and validation",
+            "The server enforces the legacy page access rules, including menu/role access, FBO location and administration scoping, and validates every input.",
+            "Each page lists its menu and entity gates. Preview controls show read-only, icon-specific System restriction, denied access and server-refusal states.",
+            "Backend tests must exercise denied roles, forged IDs, cross-FBO/administration access, parent mismatch, invalid references, field limits and operation-specific permissions. UI visibility is not authorization.",
+          ],
+          [
+            "AC4 - Legacy behavioral parity",
+            "Match legacy columns, lookups, validation, defaults, child grids and delete rules. The ASPX pages and Table Editor classes are the reference.",
+            "All-page scope covers columns, editors, FBO filters, defaults 0/10, decimal ETA hours, role semantics, user-default warning/error, two master/detail flows and deep copy.",
+            "Resolve the explicit remaining parity gates, test every actual deletion/constraint outcome, compare with legacy behavior and retain authorized exports/linked workflows. Simulated actions are not backend parity proof.",
+          ],
+          [
+            "AC5 - Classic fallback retained",
+            "The legacy page stays reachable as a fallback until the native page is live-verified.",
+            "Every design exposes its specific classic fallback reference; icon exports/assignment and existing OPS/default-layout workflows are recorded.",
+            "Keep each authorized classic entry point operational in the app. Remove no fallback based on mockup approval, a build or intercepted browser tests.",
+          ],
+          [
+            "AC6 - Tests and labels",
+            "Vitest specs for new components and services; MSTest for new backend services. UI labels go through constants/LabelService.",
+            "The delivery checklist names component/service/backend cases, keyboard/error/scope tests and independent live verification.",
+            "Add and run the actual suites, keep the QA report, verify against the authorized isolated backend, and check constants/localization. The static mockup is not the Angular implementation.",
+          ],
+        ];
+        let active = pages[0];
+        let sequence = 50;
+        let dialogAction = null;
+        const events = [];
+        const selected = { serviceFilters: "sf1", layouts: "l1" };
+        const scopes = {};
+        const searches = {};
+        const fbos = ["FBO-A", "FBO-B", "FBO-C"];
+        const roles = ["OPS user", "Supervisor"];
+        const users = ["Sample user A", "Sample user B"];
+        const userRoles = {
+          "Sample user A": ["OPS user"],
+          "Sample user B": ["Supervisor"],
+        };
+        const groups = { "Group AB": ["FBO-A", "FBO-B"], "Group C": ["FBO-C"] };
+        const model = {
+          locationSets: [
+            {
+              id: "ls1",
+              name: "Combined operations",
+              group: "Group AB",
+              primary: "FBO-A",
+            },
+          ],
+          presets: [
+            {
+              id: "p1",
+              fbo: "FBO-A",
+              name: "Arrivals",
+              json: '{"sample":"arrivals"}',
+            },
+            {
+              id: "p2",
+              fbo: "FBO-A",
+              name: "Departures",
+              json: '{"sample":"departures"}',
+            },
+            {
+              id: "p3",
+              fbo: "FBO-B",
+              name: "Movements",
+              json: '{"sample":"movements"}',
+            },
+          ],
+          filterAccess: [{ id: "a1", preset: "p2", role: "Supervisor" }],
+          defaultFilters: [
+            { id: "d1", user: "Sample user A", fbo: "FBO-A", preset: "p1" },
+          ],
+          serviceFilters: [
+            {
+              id: "sf1",
+              name: "Ramp services",
+              sort: 0,
+              fbo: "FBO-A",
+              hours: "2.5",
+            },
+            {
+              id: "sf2",
+              name: "Departure services",
+              sort: 10,
+              fbo: "FBO-B",
+              hours: "",
+            },
+          ],
+          serviceProducts: [
+            { id: "sp1", parent: "sf1", product: "Fuel", ignore: false },
+            { id: "sp2", parent: "sf1", product: "Handling", ignore: true },
+            { id: "sp3", parent: "sf2", product: "Handling", ignore: false },
+          ],
+          layouts: [
+            { id: "l1", name: "Standard handling" },
+            { id: "l2", name: "Fuel stop" },
+          ],
+          quickProducts: [
+            {
+              id: "q1",
+              parent: "l1",
+              product: "Handling",
+              transition: "",
+              sort: 10,
+            },
+            {
+              id: "q2",
+              parent: "l1",
+              product: "Fuel",
+              transition: "Fuel / Requested",
+              sort: 20,
+            },
+            {
+              id: "q3",
+              parent: "l2",
+              product: "Fuel",
+              transition: "",
+              sort: 10,
+            },
+          ],
+          browsePages: [
+            { id: "b1", priority: 5, role: "Supervisor", layout: "Movements" },
+            { id: "b2", priority: 10, role: "OPS user", layout: "Handlings" },
+          ],
+        };
+        const field = (
+          key,
+          label,
+          type = "text",
+          required = false,
+          choices = null,
+          value = "",
+        ) => ({ key, label, type, required, choices, value });
+        const defs = {
+          locationSets: {
+            title: "OPS FBO location sets",
+            singular: "OPS FBO location set",
+            cols: ["name", "group", "primary"],
+            fields: [
+              field("name", "Name", "text", true),
+              field("group", "FBO location group", "select", true, () =>
+                Object.keys(groups),
+              ),
+              field(
+                "primary",
+                "Primary FBO location",
+                "select",
+                true,
+                () => fbos,
+              ),
+            ],
+          },
+          presets: {
+            title: "Preset OPS filters",
+            singular: "preset OPS filter",
+            cols: ["fbo", "name"],
+            fields: [
+              field("fbo", "FBO", "select", true, () => fbos),
+              field("name", "Name", "text", true),
+              field(
+                "json",
+                "Stored JSON definition",
+                "textarea",
+                true,
+                null,
+                '{"sample":"new-filter"}',
+              ),
+            ],
+          },
+          filterAccess: {
+            title: "OPS filter access",
+            singular: "filter access mapping",
+            cols: ["preset", "role"],
+            fields: [
+              field("preset", "Preset OPS filter", "select", true, () =>
+                model.presets.map((p) => ({
+                  value: p.id,
+                  label: p.name + " | " + p.fbo,
+                })),
+              ),
+              field("role", "Role", "select", true, () => roles),
+            ],
+          },
+          defaultFilters: {
+            title: "Default OPS filters",
+            singular: "default filter assignment",
+            cols: ["user", "fbo", "preset"],
+            fields: [
+              field("user", "User", "select", true, () => users),
+              field("fbo", "FBO location", "select", true, () => fbos),
+              field("preset", "Preset OPS filter", "select", true, () =>
+                model.presets.map((p) => ({
+                  value: p.id,
+                  label: p.name + " | " + p.fbo,
+                })),
+              ),
+            ],
+          },
+          serviceFilters: {
+            title: "OPS service filters",
+            singular: "OPS service filter",
+            cols: ["name", "sort", "fbo", "hours"],
+            fields: [
+              field("name", "Name", "text", true),
+              field("sort", "Sort index", "integer", true, null, 0),
+              field("fbo", "FBO location", "select", false, () => fbos),
+              field("hours", "Max hours before ETA", "decimal"),
+            ],
+          },
+          serviceProducts: {
+            title: "Products",
+            singular: "service-filter product",
+            parent: "serviceFilters",
+            cols: ["product", "ignore"],
+            fields: [
+              field("product", "Product", "select", true, () => [
+                "Fuel",
+                "Handling",
+                "Parking",
+              ]),
+              field("ignore", "Ignore workflow state", "checkbox"),
+            ],
+          },
+          layouts: {
+            title: "Order screen layouts",
+            singular: "order screen layout",
+            cols: ["name"],
+            fields: [field("name", "Name", "text", true)],
+          },
+          quickProducts: {
+            title: "Quick-add products",
+            singular: "quick-add product",
+            parent: "layouts",
+            cols: ["product", "transition", "sort"],
+            fields: [
+              field("product", "Product", "select", false, () => [
+                "Fuel",
+                "Handling",
+                "Parking",
+              ]),
+              field(
+                "transition",
+                "Product start transition",
+                "select",
+                false,
+                () => [
+                  "Fuel / Requested",
+                  "Fuel / Confirmed",
+                  "Handling / Requested",
+                ],
+              ),
+              field("sort", "Sort index", "integer", true, null, 10),
+            ],
+          },
+          browsePages: {
+            title: "OPS browse pages",
+            singular: "OPS browse mapping",
+            cols: ["priority", "role", "layout"],
+            fields: [
+              field("priority", "Priority", "integer", true),
+              field("role", "Role", "select", true, () => roles),
+              field("layout", "OPS layout type", "select", true, () => [
+                "Classic",
+                "Movements",
+                "Handlings",
+                "Services",
+              ]),
+            ],
+          },
+          iconCatalog: {
+            title: "Icons",
+            singular: "icon",
+            cols: ["description", "ligature"],
+            fields: [
+              field("description", "Description", "text", true),
+              field("ligature", "Font ligature", "text", true),
+            ],
+          },
+        };
+        const columnLabels = {
+          name: "Name",
+          group: "FBO location group",
+          primary: "Primary FBO location",
+          fbo: "FBO",
+          preset: "Preset OPS filter",
+          role: "Role",
+          user: "User",
+          sort: "Sort index",
+          hours: "Max hours before ETA",
+          product: "Product",
+          ignore: "Ignore workflow state",
+          transition: "Product start transition",
+          priority: "Priority",
+          layout: "OPS layout type",
+        };
+        const id = () => "sample-" + ++sequence;
+        const status = (message) => {
+          $("review-status").textContent = message;
+        };
+        const presetName = (value) => {
+          const preset = model.presets.find((p) => p.id === value);
+          return preset ? preset.name + " | " + preset.fbo : value;
+        };
+        const writeAllowed = (table) =>
+          $("preview-permission").value !== "readonly" &&
+          !(table === "icons" && $("preview-permission").value === "no-system");
+        window.reviewCanWrite = writeAllowed;
+        window.reviewResponseError = (deleting) => {
+          const state = $("preview-response").value;
+          if (state === "denied")
+            return "Simulated server response: this operation is not permitted. No sample data was changed. A real request must enforce authorization on the server.";
+          if (state === "validation")
+            return "Simulated server validation refusal. Preserve entered values and display the actual field or business-rule messages. No sample data was changed.";
+          if (state === "delete-refused" && deleting)
+            return "Simulated server deletion refusal. Preserve the row and display the real relationship/business-rule message. This example does not establish a specific legacy cascade or restriction.";
+          return "";
+        };
+        function openDialog(title, html, action = null, button = "Apply") {
+          if (dialogAbort) dialogAbort.abort();
+          dialogAction = action;
+          $("record-title").textContent = title;
+          $("record-fields").innerHTML = html;
+          $("record-error").hidden = true;
+          $("record-warning").hidden = true;
+          $("record-apply").hidden = !action;
+          $("record-apply").textContent = button;
+          $("record-cancel").textContent = action ? "Cancel" : "Close";
+          $("record-dialog").showModal();
+        }
+        function showError(text) {
+          $("record-error").textContent = text;
+          $("record-error").hidden = false;
+        }
+        function showWarning(text) {
+          $("record-warning").textContent = text;
+          $("record-warning").hidden = !text;
+        }
+        function log(table, record, operation) {
+          events.push({ table, id: record.id, operation });
+          status(
+            "Sample " +
+              operation +
+              " applied in this browser only. No application request was sent.",
+          );
+        }
+        function valuesFor(table) {
+          const result = {};
+          for (const f of defs[table].fields) {
+            const input = $("field-" + f.key);
+            result[f.key] =
+              f.type === "checkbox"
+                ? input.checked
+                : f.type === "integer"
+                  ? Number(input.value)
+                  : f.type === "textarea"
+                    ? input.value
+                    : input.value.trim();
+          }
+          return result;
+        }
+        function defaultWarning(values) {
+          const allowed = model.filterAccess.filter(
+            (a) => a.preset === values.preset,
+          );
+          return allowed.length &&
+            !allowed.some((a) =>
+              (userRoles[values.user] || []).includes(a.role),
+            )
+            ? "Legacy warning: this filter is not allowed for this user. It remains a warning, not a new blocking rule."
+            : "";
+        }
+        function validate(table, values, recordId) {
+          if (
+            table === "locationSets" &&
+            values.group &&
+            values.primary &&
+            !groups[values.group].includes(values.primary)
+          )
+            return "Primary FBO is expected to be a member of the selected FBO location group.";
+          if (table === "defaultFilters") {
+            const preset = model.presets.find((p) => p.id === values.preset);
+            if (preset && preset.fbo !== values.fbo)
+              return "The filter must be for the same FBO as the selected FBO.";
+          }
+          if (table === "quickProducts") {
+            const siblings = model.quickProducts.filter(
+              (p) => p.parent === selected.layouts && p.id !== recordId,
+            );
+            if (
+              values.transition
+                ? siblings.some((p) => p.transition === values.transition)
+                : siblings.some((p) => p.product === values.product)
+            )
+              return "Duplicate quick-add products are not allowed for this layout (same start transition, or same product without a start transition).";
+          }
+          if (table === "presets") {
+            try {
+              JSON.parse(values.json);
+            } catch {
+              return "The sample editor expects syntactically valid JSON. Production schema/legacy validation remains a contract-verification gate.";
+            }
+          }
+          return "";
+        }
+        function renderFields(table, row = {}) {
+          return defs[table].fields
+            .map((f) => {
+              const value = row[f.key] ?? f.value;
+              const attrs = `id="field-${f.key}" data-testid="field-${f.key}" ${f.required ? "required" : ""}`;
+              if (f.type === "checkbox")
+                return `<label class="checkbox-field"><input ${attrs} type="checkbox" ${value ? "checked" : ""}>${esc(f.label)}</label>`;
+              let control;
+              if (f.type === "select")
+                control = `<select ${attrs}><option value="">Select...</option>${f
+                  .choices()
+                  .map((o) => {
+                    const val = typeof o === "string" ? o : o.value;
+                    const text = typeof o === "string" ? o : o.label;
+                    return `<option value="${esc(val)}" ${String(value) === val ? "selected" : ""}>${esc(text)}</option>`;
+                  })
+                  .join("")}</select>`;
+              else if (f.type === "textarea")
+                control = `<textarea ${attrs} rows="7">${esc(value)}</textarea>`;
+              else
+                control = `<input ${attrs} type="${["integer", "decimal"].includes(f.type) ? "number" : "text"}" ${f.type === "integer" ? 'step="1" min="-2147483648" max="2147483647"' : f.type === "decimal" ? 'step="any"' : ""} value="${esc(value)}">`;
+              return `<label for="field-${f.key}">${esc(f.label)}${f.required ? " *" : ""}${control}</label>`;
+            })
+            .join("");
+        }
+        function edit(table, recordId = null) {
+          if (!writeAllowed(table === "iconCatalog" ? "icons" : table)) return;
+          const row =
+            table === "iconCatalog"
+              ? recordId === null
+                ? undefined
+                : iconData[Number(recordId)]
+              : model[table].find((r) => r.id === recordId);
+          const definition = defs[table];
+          if (definition.parent && !selected[definition.parent]) return;
+          openDialog(
+            (row ? "Edit " : "Add ") + definition.singular,
+            renderFields(table, row),
+            () => {
+              const values = valuesFor(table);
+              const error =
+                validate(table, values, recordId) ||
+                window.reviewResponseError(false);
+              if (error) {
+                showError(error);
+                return;
+              }
+              if (table === "iconCatalog") {
+                const known = iconData.find(
+                  (i) => i.ligature === values.ligature,
+                );
+                const icon = {
+                  description: values.description,
+                  ligature: values.ligature,
+                  glyph: known
+                    ? known.glyph
+                    : '<span aria-label="Unverified sample glyph">?</span>',
+                };
+                if (row) Object.assign(row, icon);
+                else iconData.push(icon);
+                render();
+                status(
+                  "Sample icon applied only in this browser. Unknown ligatures show ?; production uses the existing real icon renderer.",
+                );
+              } else {
+                const record = { ...values, id: row ? row.id : id() };
+                if (definition.parent)
+                  record.parent = selected[definition.parent];
+                if (row) Object.assign(row, record);
+                else model[table].push(record);
+                log(table, record, row ? "edit" : "add");
+                draw();
+              }
+              $("record-dialog").close();
+            },
+          );
+          if (table === "defaultFilters") {
+            const update = () => showWarning(defaultWarning(valuesFor(table)));
+            $("record-fields").addEventListener("change", update, {
+              signal: dialogSignal(),
+            });
+            update();
+          }
+        }
+        let dialogAbort = null;
+        function dialogSignal() {
+          if (dialogAbort) dialogAbort.abort();
+          dialogAbort = new AbortController();
+          return dialogAbort.signal;
+        }
+        function rowsFor(table) {
+          if ($("preview-state").value === "empty") return [];
+          let rows = model[table].slice();
+          const definition = defs[table];
+          if (definition.parent)
+            rows = rows.filter((r) => r.parent === selected[definition.parent]);
+          if (
+            ["presets", "defaultFilters", "serviceFilters"].includes(table) &&
+            scopes[active.id]
+          )
+            rows = rows.filter((r) => r.fbo === scopes[active.id]);
+          if (searches[table])
+            rows = rows.filter((r) =>
+              definition.cols.some((c) =>
+                String(r[c] ?? "")
+                  .toLowerCase()
+                  .includes(searches[table].toLowerCase()),
+              ),
+            );
+          return rows.sort((a, b) => {
+            if (table === "presets")
+              return a.fbo.localeCompare(b.fbo) || a.name.localeCompare(b.name);
+            if (table === "filterAccess")
+              return (
+                presetName(a.preset).localeCompare(presetName(b.preset)) ||
+                a.role.localeCompare(b.role)
+              );
+            if (table === "defaultFilters")
+              return a.user.localeCompare(b.user) || a.fbo.localeCompare(b.fbo);
+            if (["serviceFilters", "quickProducts"].includes(table))
+              return (
+                a.sort - b.sort ||
+                String(a.name ?? "").localeCompare(b.name ?? "")
+              );
+            if (table === "serviceProducts")
+              return a.product.localeCompare(b.product);
+            if (table === "browsePages")
+              return a.priority - b.priority || a.role.localeCompare(b.role);
+            return String(a.name ?? "").localeCompare(b.name ?? "");
+          });
+        }
+        function tablePanel(table) {
+          const d = defs[table],
+            rows = rowsFor(table),
+            parent = d.parent;
+          const canWrite = writeAllowed(table),
+            audit = $("preview-audit").checked;
+          const parentRecord = parent
+            ? model[parent].find((r) => r.id === selected[parent])
+            : null;
+          const master = ["serviceFilters", "layouts"].includes(table);
+          const context = parent
+            ? `<p class="detail-context">${parentRecord ? "Selected " + (parent === "layouts" ? "layout: " : "filter: ") + esc(parentRecord.name) : "Select a parent above before viewing or adding child rows."}</p>`
+            : "";
+          const search = parent
+            ? `<label class="search">⌕ <input type="search" data-child-search="${table}" value="${esc(searches[table] ?? "")}" aria-label="Search ${esc(d.title.toLowerCase())}" placeholder="Search products"></label>`
+            : "";
+          return `<section class="section" data-testid="panel-${table}"><h3>${esc(d.title)}</h3>${context}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${master ? "<th>Select</th>" : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${selected[table] === r.id ? "selected-row" : ""}">${master ? `<td><button class="row-action" type="button" data-parent-table="${table}" data-select="${r.id}" aria-pressed="${selected[table] === r.id}">${selected[table] === r.id ? "Selected" : "Select"}</button></td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions">${table === "presets" ? `<button class="row-action" type="button" data-view="${r.id}" data-table="${table}">View definition</button>` : ""}<button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"}>Edit</button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"}>Copy</button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"}>History</button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"}>Delete</button></td></tr>`).join("") : `<tr><td class="empty" colspan="${d.cols.length + (master ? 2 : 1)}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
+        }
+        function showHistory(table, recordId) {
+          if (!$("preview-audit").checked) return;
+          const history = events.filter(
+            (e) => e.table === table && e.id === recordId,
+          );
+          openDialog(
+            "History - synthetic example",
+            `<p>Real history must come from the separately authorized audit service. This mockup has no real actors, times or audit records.</p>${history.length ? `<ul>${history.map((e) => `<li>Sample ${esc(e.operation)}</li>`).join("")}</ul>` : "<p>No sample changes recorded in this session.</p>"}`,
+          );
+        }
+        function remove(table, recordId) {
+          if (!writeAllowed(table)) return;
+          const row = model[table].find((r) => r.id === recordId);
+          if (!row) return;
+          const child =
+            table === "serviceFilters"
+              ? "serviceProducts"
+              : table === "layouts"
+                ? "quickProducts"
+                : null;
+          if (child && model[child].some((r) => r.parent === recordId)) {
+            openDialog(
+              "Parent deletion policy - verification gate",
+              "<p>This sample parent has child rows. The actual legacy relationship-specific delete policy must be verified before wiring the native action. The mockup does not assume cascade or restriction; no sample rows are removed by this preview.</p>",
+            );
+            return;
+          }
+          const dependents =
+            table === "presets"
+              ? model.filterAccess.filter((r) => r.preset === recordId).length +
+                model.defaultFilters.filter((r) => r.preset === recordId).length
+              : 0;
+          const lastRole =
+            table === "filterAccess" &&
+            model.filterAccess.filter((r) => r.preset === row.preset).length ===
+              1;
+          const note = dependents
+            ? `<p>The repository's dependent-delete path removes ${dependents} role/default reference(s) in the same transaction. The native endpoint must preserve and verify that atomic behavior.</p>`
+            : lastRole
+              ? '<p class="form-warning">This is the last role mapping for this preset. No role mappings means no preset-role restriction for otherwise-eligible users.</p>'
+              : "";
+          openDialog(
+            "Delete " + defs[table].singular + "?",
+            `<p>Delete the selected sample record? Only in-memory sample data will change.</p>${note}`,
+            () => {
+              const error = window.reviewResponseError(true);
+              if (error) {
+                showError(error);
+                return;
+              }
+              model[table] = model[table].filter((r) => r.id !== recordId);
+              if (table === "presets") {
+                model.filterAccess = model.filterAccess.filter(
+                  (r) => r.preset !== recordId,
+                );
+                model.defaultFilters = model.defaultFilters.filter(
+                  (r) => r.preset !== recordId,
+                );
+              }
+              if (selected[table] === recordId) selected[table] = null;
+              log(table, row, "delete");
+              $("record-dialog").close();
+              draw();
+            },
+            "Delete sample",
+          );
+        }
+        function copy(table, recordId) {
+          if (!writeAllowed(table)) return;
+          const original = model[table].find((r) => r.id === recordId);
+          let name = original.name + " (copy)",
+            suffix = 0;
+          while (model[table].some((r) => r.name === name))
+            name = original.name + " (copy)" + ++suffix;
+          const clone = { ...original, id: id(), name };
+          openDialog(
+            "Copy " + defs[table].singular,
+            `<p>This copies the parent and all of its child products to <strong>${esc(name)}</strong>. Copy requires Add permission.</p>`,
+            () => {
+              const error = window.reviewResponseError(false);
+              if (error) {
+                showError(error);
+                return;
+              }
+              model[table].push(clone);
+              const child =
+                table === "layouts" ? "quickProducts" : "serviceProducts";
+              model[child].push(
+                ...model[child]
+                  .filter((r) => r.parent === recordId)
+                  .map((r) => ({ ...r, id: id(), parent: clone.id })),
+              );
+              selected[table] = clone.id;
+              log(table, clone, "deep copy");
+              $("record-dialog").close();
+              draw();
+            },
+            "Copy sample",
+          );
+        }
+        function requirements() {
+          $("page-requirements").innerHTML =
+            `<h3>Required for this page <span class="badge status-pending">Not acceptance sign-off</span></h3><p><strong>Fields:</strong> ${esc(active.fields)}</p><ul>${active.behavior.map((text) => `<li>${esc(text)}</li>`).join("")}</ul><p><strong>Validation:</strong> ${esc(active.validation)}</p><p><strong>Server access:</strong> ${esc(active.access)}</p><p><strong>Classic fallback:</strong> <code>~/admin/${esc(active.legacy)}</code></p><details><summary>Contract work, source basis and delivery status</summary><p><strong>Read/lookups:</strong> ${esc(active.read)}</p><p><strong>Writes/related flows:</strong> ${esc(active.write)}</p><p><strong>Reference:</strong> ${esc(active.sources)}</p><p><strong>Status:</strong> ${esc(active.status)}</p></details>`;
+        }
+        function draw() {
+          $("page-title").textContent = active.title;
+          $("page-subtitle").textContent = active.subtitle;
+          $("icons-view").hidden = active.id !== "icons";
+          $("native-page").hidden = active.id === "icons";
+          $("icon-design-choices").hidden = active.id !== "icons";
+          const state = $("preview-state").value;
+          const blocked = ["loading", "error", "denied"].includes(state);
+          $("review-workspace").hidden = blocked;
+          $("review-page-state").hidden = !blocked;
+          if (blocked) {
+            const messages = {
+              loading: [
+                "Loading sample view",
+                "A loading state must not show stale rows or offer writes.",
+              ],
+              error: [
+                "Could not load configuration",
+                "Example service failure. Keep the error visible and allow retry without claiming an empty result.",
+              ],
+              denied: [
+                "This configuration page is not available",
+                "Example 403 state. The real rail, reads, lookups and writes must all respect server access.",
+              ],
+            };
+            const [title, text] = messages[state];
+            $("review-page-state").innerHTML =
+              `<h3>${title}</h3><p>${text}</p>${state === "error" ? '<button type="button" class="secondary" id="retry-preview">Retry sample</button>' : ""}`;
+          }
+          if (active.id === "icons") render();
+          else {
+            for (const table of active.tables.filter((t) =>
+              ["serviceFilters", "layouts"].includes(t),
+            ))
+              if (!rowsFor(table).some((r) => r.id === selected[table]))
+                selected[table] = null;
+            const scoped = ["presets", "defaults", "service-filters"].includes(
+              active.id,
+            );
+            const filter = scoped
+              ? `<div class="scope-filter"><label for="fbo-scope">FBO location</label><select id="fbo-scope"><option value="">All permitted sample FBOs</option>${fbos.map((f) => `<option ${scopes[active.id] === f ? "selected" : ""}>${f}</option>`).join("")}</select></div>`
+              : "";
+            const links =
+              active.id === "presets"
+                ? '<p class="section-note"><button type="button" class="link-button" data-go="defaults">Default filters per user/FBO</button> · <button type="button" class="link-button" id="ops-save-filter">Existing OPS Search / Save Filter workflow</button>. No new filter builder is proposed. Add/Edit below illustrate the legacy field editor and are subject to verified server capabilities.</p>'
+                : active.id === "quick-products"
+                  ? '<p class="section-note"><button type="button" class="link-button" id="default-layout-link">Existing FBO administration / default product layout workflow</button></p>'
+                  : "";
+            $("native-page").innerHTML =
+              filter + links + active.tables.map(tablePanel).join("");
+          }
+          requirements();
+          $("mobile-page").value = active.id;
+          document
+            .querySelectorAll("[data-page]")
+            .forEach((button) =>
+              button.setAttribute(
+                "aria-current",
+                button.dataset.page === active.id ? "page" : "false",
+              ),
+            );
+        }
+        function navigate(pageId) {
+          const page = pages.find((p) => p.id === pageId);
+          if (!page) return;
+          active = page;
+          $("preview-state").value = "ready";
+          status("");
+          draw();
+          history.replaceState(null, "", "#page=" + page.id);
+        }
+        $("page-nav").innerHTML = pages
+          .map(
+            (p, index) =>
+              `<button class="rail-item" type="button" data-page="${p.id}" data-testid="nav-${p.id}">${index + 1}. ${esc(p.title)}</button>`,
+          )
+          .join("");
+        $("mobile-page").innerHTML = pages
+          .map((p) => `<option value="${p.id}">${esc(p.title)}</option>`)
+          .join("");
+        $("acceptance-cards").innerHTML = ac
+          .map(
+            (criterion, index) =>
+              `<article class="ac-card" id="ac-${index + 1}"><h3>${esc(criterion[0])}</h3><p><strong>Jira requirement:</strong> ${esc(criterion[1])}</p><p><strong>In this review:</strong> ${esc(criterion[2])}</p><p class="evidence"><strong>Still required for acceptance:</strong> ${esc(criterion[3])}</p><span class="badge status-pending">Implementation / evidence outstanding</span></article>`,
+          )
+          .join("");
+        $("scope-rows").innerHTML = pages
+          .map(
+            (p) =>
+              `<tr><td><button type="button" class="link-button" data-go="${p.id}">${esc(p.title)}</button><p><code>${esc(p.legacy)}</code></p></td><td>${esc(p.fields)}<p>${esc(p.behavior.join(" "))}</p></td><td>${esc(p.validation)}<p><strong>Access:</strong> ${esc(p.access)}</p></td><td>${esc(p.status)}</td></tr>`,
+          )
+          .join("");
+        $("contract-rows").innerHTML = pages
+          .map(
+            (p) =>
+              `<tr><td>${esc(p.title)}</td><td>${esc(p.read)}</td><td>${esc(p.write)}</td></tr>`,
+          )
+          .join("");
+        document.addEventListener("click", (event) => {
+          const button = event.target.closest("button");
+          if (!button || button.disabled) return;
+          const d = button.dataset;
+          if (d.page || d.go) {
+            navigate(d.page || d.go);
+            if (d.go) $("designs").scrollIntoView({ block: "start" });
+          } else if (d.add) edit(d.add);
+          else if (d.editRecord) edit(d.table, d.editRecord);
+          else if (d.select) {
+            selected[d.parentTable] = d.select;
+            draw();
+          } else if (d.copy) copy(d.table, d.copy);
+          else if (d.delete) remove(d.table, d.delete);
+          else if (d.history) showHistory(d.table, d.history);
+          else if (d.view) {
+            const preset = model.presets.find((p) => p.id === d.view);
+            openDialog(
+              "Stored definition - " + preset.name,
+              `<p>Illustrative JSON only; this is not the production filter schema.</p><pre>${esc(preset.json)}</pre>`,
+            );
+          } else if (d.iconEdit !== undefined)
+            edit("iconCatalog", Number(d.iconEdit));
+          else if (d.iconHistory !== undefined)
+            showHistory(d.iconSection, String(d.iconHistory));
+          else if (d.iconDelete !== undefined) {
+            const index = Number(d.iconDelete),
+              category = d.iconSection === "categories";
+            const records = category ? categoryData : iconData;
+            if (!category && categoryData.some((c) => c.icon === index)) {
+              openDialog(
+                "Referenced icon - deletion verification gate",
+                "<p>This icon is used by a sample category. The real legacy/reference delete policy must be verified. No sample data is removed; this is not a claim that the production relationship uses restrict or cascade.</p>",
+              );
+              return;
+            }
+            openDialog(
+              "Delete sample " + (category ? "category" : "icon") + "?",
+              "<p>Confirm this browser-only sample deletion. The native action must use the actual authorized server delete rules.</p>",
+              () => {
+                const error = window.reviewResponseError(true);
+                if (error) {
+                  showError(error);
+                  return;
+                }
+                records.splice(index, 1);
+                if (!category)
+                  categoryData.forEach((c) => {
+                    if (c.icon > index) c.icon--;
+                  });
+                $("record-dialog").close();
+                render();
+                status("Sample deletion applied only in this browser.");
+              },
+              "Delete sample",
+            );
+          } else if (d.export)
+            openDialog(
+              "Preserve Excel export parity",
+              "<p>The legacy " +
+                esc(d.export) +
+                " Excel download must remain authorized and reachable while the native export is implemented and verified. This is a mockup placeholder; no file is downloaded and no live URL is called.</p>",
+            );
+          else if (button.id === "retry-preview") {
+            $("preview-state").value = "ready";
+            draw();
+          } else if (button.id === "ops-save-filter")
+            openDialog(
+              "Existing OPS Save Filter workflow",
+              "<p>The classic preset page directs creation through the OPS Search dotted menu / Save Filter. Preserve that workflow and its permissions; this mockup does not add a second filter builder or mutate the live OPS board.</p>",
+            );
+          else if (button.id === "default-layout-link")
+            openDialog(
+              "Existing default product layout assignment",
+              "<p>The default quick-product layout is assigned in FBO location administration. Preserve that separately authorized entry point; this review does not add a new FBO settings editor.</p>",
+            );
+        });
+        document.addEventListener("change", (event) => {
+          if (event.target.id === "fbo-scope") {
+            scopes[active.id] = event.target.value;
+            draw();
+          }
+          if (
+            ["preview-state", "preview-permission", "preview-audit"].includes(
+              event.target.id,
+            )
+          )
+            draw();
+        });
+        document.addEventListener("input", (event) => {
+          if (event.target.dataset.childSearch) {
+            const table = event.target.dataset.childSearch,
+              position = event.target.selectionStart;
+            searches[table] = event.target.value;
+            draw();
+            const replacement = document.querySelector(
+              `[data-child-search="${table}"]`,
+            );
+            replacement.focus();
+            replacement.setSelectionRange(position, position);
+          }
+        });
+        $("mobile-page").addEventListener("change", (event) =>
+          navigate(event.target.value),
+        );
+        $("classic-fallback").addEventListener("click", () =>
+          openDialog(
+            "Classic fallback - " + active.title,
+            `<p><code>~/admin/${esc(active.legacy)}</code></p><p>The actual app must keep this authorized classic page reachable until its native replacement is live-verified. This public review does not choose an environment, link to live customer data, or remove that fallback.</p>`,
+          ),
+        );
+        $("product-assignment").addEventListener("click", () =>
+          openDialog(
+            "Existing product/category assignment",
+            "<p>Preserve the existing product-assignment workflow and its independent product-edit/location authorization. This mockup does not clone that product editor or grant access from the configuration page.</p>",
+          ),
+        );
+        $("add-icon").addEventListener("click", () => edit("iconCatalog"));
+        ["record-close", "record-cancel"].forEach((key) =>
+          $(key).addEventListener("click", () => $("record-dialog").close()),
+        );
+        $("record-form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (dialogAction) dialogAction();
+        });
+        const initial = location.hash.startsWith("#page=")
+          ? location.hash.slice(6)
+          : "icons";
+        active = pages.find((p) => p.id === initial) || pages[0];
+        draw();
+      })();
+    </script>
+    <script src="https://strawpoll.com/embed.js" async></script>
+  </body>
 </html>
