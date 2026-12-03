@@ -517,6 +517,54 @@
       .row-action.danger {
         color: var(--danger);
       }
+      .row-action[data-edit-record],
+      .action[data-edit],
+      .action[data-icon-edit] {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m3 17.25 11.06-11.06 3.75 3.75L6.75 21H3zm17.71-10.12-2.84 2.84-3.75-3.75 2.84-2.84a1 1 0 0 1 1.41 0l2.34 2.34a1 1 0 0 1 0 1.41'/%3E%3C/svg%3E");
+      }
+      .row-action[data-history],
+      .action[data-icon-history] {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 3a9 9 0 1 1-8.49 12H6.7A7 7 0 1 0 6 9h3l-4 4-4-4h3.51A9 9 0 0 1 13 3m-1 4h2v5.17l3.41 2.04-1.03 1.72L12 13.3z'/%3E%3C/svg%3E");
+      }
+      .row-action[data-delete],
+      .action[data-icon-delete] {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zm3-9h2v8H9zm4 0h2v8h-2zm2-6-1-1h-4L9 4H5v2h14V4z'/%3E%3C/svg%3E");
+      }
+      .row-action[data-copy] {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm4 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m0 16H8V7h12z'/%3E%3C/svg%3E");
+      }
+      .row-action[data-view] {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7m0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10m0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6'/%3E%3C/svg%3E");
+      }
+      .row-action[data-edit-record],
+      .row-action[data-history],
+      .row-action[data-delete],
+      .row-action[data-copy],
+      .row-action[data-view] {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .row-action::before,
+      .action::before {
+        content: "";
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        background-color: currentColor;
+        -webkit-mask: var(--action-symbol) center / contain no-repeat;
+        mask: var(--action-symbol) center / contain no-repeat;
+      }
+      .row-action:not([data-edit-record]):not([data-history]):not([data-delete]):not([data-copy]):not([data-view])::before {
+        content: none;
+      }
+      .action {
+        font-size: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
       .section-note {
         margin: 8px 0 12px;
         color: var(--muted);
@@ -776,6 +824,16 @@
     <main class="wrap">
       <section class="intro">
         <h2>The full Jira scope, not just the icon search</h2>
+        <p>
+          <strong>Native migration, not eight new product designs.</strong>
+          Rebuild the eight existing configuration workflows as native Angular
+          pages using Stratus, preserving their fields, permitted actions,
+          lookups, defaults and parent/child behavior. Add new, Edit, History,
+          Delete and Copy are not new requirements merely because they appear
+          here: retain them only where the legacy workflow and permissions allow.
+          The mockup is a review aid; matching these grids alone does not satisfy
+          the backend, security, parity or verification acceptance criteria.
+        </p>
         <p>
           Use the configuration rail to review all eight proposed embedded
           pages, their editors, lookups, defaults and child grids. Each page
