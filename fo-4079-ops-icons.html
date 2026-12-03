@@ -533,6 +533,18 @@
       .row-action[data-copy] {
         --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm4 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m0 16H8V7h12z'/%3E%3C/svg%3E");
       }
+      #close.action,
+      #record-close.action {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/%3E%3C/svg%3E");
+      }
+      #icon-toggle.action {
+        --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E");
+        background: transparent;
+        color: #44474e;
+      }
+      .icon-combobox:has(#icon-picker[aria-expanded="true"]) #icon-toggle.action::before {
+        transform: rotate(180deg);
+      }
       .row-action[data-view] {
         --action-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7m0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10m0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6'/%3E%3C/svg%3E");
       }
@@ -901,6 +913,31 @@
       }
       .section.nested {
         margin: 0;
+      }
+      #record-dialog .child-panel .toolbar {
+        flex-wrap: nowrap;
+      }
+      #record-dialog .child-panel .search {
+        flex: 0 1 240px;
+        width: 240px;
+        display: flex;
+        gap: 8px;
+        font-weight: 400;
+      }
+      #record-dialog .child-panel .search input {
+        border: 0;
+        padding: 0;
+        width: auto;
+      }
+      #record-dialog .child-panel,
+      #record-dialog .child-panel .card {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .table-scroll:has(tr.child-row),
+      tr.child-row .table-scroll,
+      #record-dialog .child-panel .table-scroll {
+        max-height: none;
       }
       #record-dialog .child-panel {
         margin-top: 16px;
@@ -1285,6 +1322,19 @@
                   </div>
                 </div>
               </section>
+              <p class="section-note proposal-only">
+                <button
+                  type="button"
+                  class="link-button"
+                  id="product-assignment"
+                >
+                  Setup products with OPS categories and icons
+                </button>
+                <span class="review-only">
+                  - existing, independently authorized workflow; not a new
+                  product editor.</span
+                >
+              </p>
               <section class="section">
                 <h3>Icons</h3>
                 <div class="card">
@@ -1296,7 +1346,14 @@
                         data-export="icons"
                       >
                         Download to Excel
-                      </button></span
+                      </button>
+                      <a
+                        class="link-button"
+                        href="https://pictogrammers.github.io/@mdi/font/7.3.67/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Material Design Icons</a
+                      ></span
                     >
                     <label class="search proposal-only"
                       ><input
@@ -1960,7 +2017,7 @@
               "Keep the two stacked, independently scrollable tables and the existing category editor. Add and edit categories and icons, conditional history and confirmed delete.",
               "Category sort index defaults to 0; order by sort index then name. Icons order by description. Classic editors use a page size of 20.",
               "User-requested enhancement: each search immediately left of Add new; one searchable Icon field with its selected glyph and glyph-rich options. Preserve both Material ligatures and MDI class strings.",
-              "Preserve both Excel downloads; leave the classic paths reachable while parity is pending. The MDI catalog link and the product-assignment link are not part of the FO-4079 acceptance criteria and are not carried over.",
+              "Preserve both Excel downloads; leave the classic paths reachable while parity is pending. The MDI catalog link and the product-assignment link exist on the legacy page but are not named in the FO-4079 acceptance criteria; whether to keep them is an open decision.",
             ],
             validation:
               "Required category name, existing selected icon and whole-number sort index; category-name duplicate refusal in the dedicated mutator. Icon description/ligature required there. Preserve identifiers; verify exact limits, reference/deletion constraints and actual rendered fonts.",
@@ -2208,7 +2265,7 @@
         let parentMode = "A";
         const parentModes = [
           ["A", "Click a row to load its products below"],
-          ["B", "Products inside the record details"],
+          ["B", "Products inside the Edit dialog (pencil)"],
           ["C", "Expand a row to show its products"],
         ];
         window.fboParentRow = (table, id) => {
@@ -3083,6 +3140,12 @@
             `<p><code>~/admin/${esc(active.legacy)}</code></p><p>The actual app must keep this authorized classic page reachable until its native replacement is live-verified. This public review does not choose an environment, link to live customer data, or remove that fallback.</p>`,
           ),
         );
+        $("product-assignment").addEventListener("click", () =>
+          openDialog(
+            "Existing product/category assignment",
+            "<p>Preserve the existing product-assignment workflow and its independent product-edit/location authorization. This mockup does not clone that product editor or grant access from the configuration page.</p>",
+          ),
+        );
         $("add-icon").addEventListener("click", () => edit("iconCatalog"));
         ["record-close", "record-cancel"].forEach((key) =>
           $(key).addEventListener("click", () => $("record-dialog").close()),
@@ -3100,18 +3163,12 @@
     </script>
     <script src="https://strawpoll.com/embed.js" async></script>
     <script>(() => {
-        const openTrigger =
-          "[data-edit], [data-icon-edit], [data-edit-record]";
         document.addEventListener("click", (event) => {
           if (event.target.closest("button, a, input, select, textarea")) return;
           const row = event.target.closest("#pages tbody tr");
           if (!row || row.classList.contains("child-row")) return;
-          if (row.dataset.parentRow) {
+          if (row.dataset.parentRow)
             window.fboParentRow(row.dataset.table, row.dataset.parentRow);
-            return;
-          }
-          const open = row.querySelector(openTrigger);
-          if (open && !open.disabled) open.click();
         });
         document.addEventListener("keydown", (event) => {
           if (event.key !== "Enter" || !event.target.matches("#pages tbody tr")) return;
@@ -3119,21 +3176,16 @@
             const { table, parentRow } = event.target.dataset;
             window.fboParentRow(table, parentRow);
             document.querySelector(`[data-parent-row="${parentRow}"]`)?.focus();
-            return;
           }
-          const open = event.target.querySelector(openTrigger);
-          if (open && !open.disabled) open.click();
         });
         const markRows = () =>
-          document.querySelectorAll("#pages tbody tr:not(.child-row)").forEach((row) => {
-            if (row.querySelector(openTrigger) && !row.hasAttribute("tabindex")) {
+          document.querySelectorAll("#pages tbody tr[data-parent-row]").forEach((row) => {
+            if (!row.hasAttribute("tabindex")) {
               row.tabIndex = 0;
               row.classList.add("row-open");
-              row.title = row.dataset.parentRow
-                ? row.hasAttribute("aria-expanded")
-                  ? "Click to expand or collapse products"
-                  : "Click to show products below"
-                : "Click to open details";
+              row.title = row.hasAttribute("aria-expanded")
+                ? "Click to expand or collapse products"
+                : "Click to show products below";
             }
           });
         markRows();
