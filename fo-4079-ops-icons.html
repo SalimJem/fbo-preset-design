@@ -847,6 +847,14 @@
         opacity: 0.38;
         cursor: default;
       }
+      #pages tbody tr.row-open {
+        cursor: pointer;
+      }
+      #pages tbody tr.row-open:hover,
+      #pages tbody tr.row-open:focus-visible {
+        background: rgba(0, 103, 172, 0.06);
+        outline: none;
+      }
     </style>
   </head>
   <body class="finished">
@@ -2494,7 +2502,7 @@
             ? `<p class="detail-context">${parentRecord ? "Selected " + (parent === "layouts" ? "layout: " : "filter: ") + esc(parentRecord.name) : "Select a parent above before viewing or adding child rows."}</p>`
             : "";
           const search = `<label class="search">⌕ <input type="search" data-child-search="${table}" value="${esc(searches[table] ?? "")}" aria-label="Search ${esc(d.title.toLowerCase())}" placeholder="Search ${esc(d.title.toLowerCase())}"></label>`;
-          return `<section class="section" data-testid="panel-${table}"><h3>${esc(d.title)}</h3>${context}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${master ? "<th>Select</th>" : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${selected[table] === r.id ? "selected-row" : ""}">${master ? `<td><button class="row-action" type="button" data-parent-table="${table}" data-select="${r.id}" aria-pressed="${selected[table] === r.id}">${selected[table] === r.id ? "Selected" : "Select"}</button></td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions">${table === "presets" ? `<button class="row-action" type="button" data-view="${r.id}" data-table="${table}" aria-label="View definition" title="View definition"></button>` : ""}<button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Edit" title="Edit"></button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Copy" title="Copy"></button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"} aria-label="History" title="History"></button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Delete" title="Delete"></button></td></tr>`).join("") : `<tr><td class="empty" colspan="${d.cols.length + (master ? 2 : 1)}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
+          return `<section class="section" data-testid="panel-${table}"><h3>${esc(d.title)}</h3>${context}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${master ? "<th>Select</th>" : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${selected[table] === r.id ? "selected-row" : ""}">${master ? `<td><button class="row-action" type="button" data-parent-table="${table}" data-select="${r.id}" aria-pressed="${selected[table] === r.id}">${selected[table] === r.id ? "Selected" : "Select"}</button></td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions"><button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Edit" title="Edit"></button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Copy" title="Copy"></button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"} aria-label="History" title="History"></button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Delete" title="Delete"></button></td></tr>`).join("") : `<tr><td class="empty" colspan="${d.cols.length + (master ? 2 : 1)}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
         }
         function showHistory(table, recordId) {
           if (!$("preview-audit").checked) return;
@@ -2713,13 +2721,7 @@
           } else if (d.copy) copy(d.table, d.copy);
           else if (d.delete) remove(d.table, d.delete);
           else if (d.history) showHistory(d.table, d.history);
-          else if (d.view) {
-            const preset = model.presets.find((p) => p.id === d.view);
-            openDialog(
-              "Stored definition - " + preset.name,
-              `<p>Illustrative JSON only; this is not the production filter schema.</p><pre>${esc(preset.json)}</pre>`,
-            );
-          } else if (d.iconEdit !== undefined)
+          else if (d.iconEdit !== undefined)
             edit("iconCatalog", Number(d.iconEdit));
           else if (d.iconHistory !== undefined)
             showHistory(d.iconSection, String(d.iconHistory));
@@ -2832,6 +2834,32 @@
     </script>
     <script src="https://strawpoll.com/embed.js" async></script>
     <script>(() => {
+        const openTrigger =
+          "[data-edit], [data-icon-edit], [data-edit-record]";
+        document.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, input, select, textarea")) return;
+          const row = event.target.closest("#pages tbody tr");
+          const open = row && row.querySelector(openTrigger);
+          if (open && !open.disabled) open.click();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" || !event.target.matches("#pages tbody tr")) return;
+          const open = event.target.querySelector(openTrigger);
+          if (open && !open.disabled) open.click();
+        });
+        const markRows = () =>
+          document.querySelectorAll("#pages tbody tr").forEach((row) => {
+            if (row.querySelector(openTrigger) && !row.hasAttribute("tabindex")) {
+              row.tabIndex = 0;
+              row.classList.add("row-open");
+              row.title = "Click to open details";
+            }
+          });
+        markRows();
+        new MutationObserver(markRows).observe(document.getElementById("pages"), {
+          childList: true,
+          subtree: true,
+        });
         document.querySelector("main.wrap").prepend(document.getElementById("pages"));
         const toggle = document.getElementById("review-toggle");
         toggle.addEventListener("click", () => {
