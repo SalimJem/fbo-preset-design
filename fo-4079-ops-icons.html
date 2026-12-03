@@ -804,17 +804,62 @@
           padding: 18px 12px;
         }
       }
+    /* Finished view: the pages as they will look when done. */
+      body.finished .intro,
+      body.finished .preview-controls,
+      body.finished #icon-design-choices,
+      body.finished .sample,
+      body.finished #classic-fallback,
+      body.finished #page-requirements,
+      body.finished .review-only,
+      body.finished .rail small {
+        display: none !important;
+      }
+      #review-toggle {
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        background: transparent;
+        color: inherit;
+        border-radius: 4px;
+        padding: 4px 10px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .row-action[data-edit-record],
+      .row-action[data-history],
+      .row-action[data-delete],
+      .row-action[data-copy],
+      .row-action[data-view] {
+        font-size: 0;
+        gap: 0;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .row-action:hover:not(:disabled),
+      .action:hover:not(:disabled) {
+        background: rgba(0, 103, 172, 0.08);
+      }
+      .row-action:disabled,
+      .action:disabled {
+        opacity: 0.38;
+        cursor: default;
+      }
     </style>
   </head>
-  <body>
+  <body class="finished">
     <header class="review">
-      <h1>FO-4079: all eight OPS configuration pages</h1>
+      <h1>FO-4079: OPS Screen configuration pages - finished design</h1>
       <p>
-        Acceptance-led design review. Synthetic data only. This is not the
-        application or acceptance sign-off.
+        How the eight native Aviate pages look when FO-4079 is done. Pick a page
+        in the OPS Screen rail. Sample data only.
       </p>
       <nav aria-label="Review sections">
-        <a href="#designs">Page mockups</a
+        <button type="button" id="review-toggle" aria-pressed="false">
+          Show review notes</button
+        ><a href="#pages">Finished pages</a
         ><a href="#acceptance">Six acceptance criteria</a
         ><a href="#page-scope">All-page scope</a
         ><a href="#delivery-gates">Delivery and verification</a
@@ -925,7 +970,7 @@
         >
       </section>
       <p id="review-status" role="status" aria-live="polite"></p>
-      <section class="prototype" aria-label="Illustrative configuration page">
+      <section class="prototype" id="pages" aria-label="OPS Screen configuration pages">
         <aside class="rail" aria-label="Configuration navigation">
           <div class="rail-search">⌕ &nbsp; Search configuration</div>
           <div class="rail-title">OPS Screen &nbsp;⌄</div>
@@ -998,8 +1043,10 @@
                 >
                   Setup products with OPS categories and icons
                 </button>
-                - existing, independently authorized workflow; not a new product
-                editor.
+                <span class="review-only">
+                  - existing, independently authorized workflow; not a new
+                  product editor.</span
+                >
               </p>
               <section class="section">
                 <h3>Icons</h3>
@@ -1427,7 +1474,7 @@
           ? window.reviewCanWrite(section)
           : true;
         const audit = el("preview-audit").checked;
-        return `<span class="actions"><button type="button" class="action" ${category ? `data-edit="${index}"` : `data-icon-edit="${index}"`} ${writable ? "" : "disabled"} aria-label="Edit">✎</button><button type="button" class="action" data-icon-history="${index}" data-icon-section="${section}" ${audit ? "" : "disabled"} aria-label="History">◷</button><button type="button" class="action" data-icon-delete="${index}" data-icon-section="${section}" ${writable ? "" : "disabled"} aria-label="Delete">▤</button></span>`;
+        return `<span class="actions"><button type="button" class="action" ${category ? `data-edit="${index}"` : `data-icon-edit="${index}"`} ${writable ? "" : "disabled"} aria-label="Edit" title="Edit">✎</button><button type="button" class="action" data-icon-history="${index}" data-icon-section="${section}" ${audit ? "" : "disabled"} aria-label="History" title="History">◷</button><button type="button" class="action" data-icon-delete="${index}" data-icon-section="${section}" ${writable ? "" : "disabled"} aria-label="Delete" title="Delete">▤</button></span>`;
       };
       function render() {
         const catSearch = proposed
@@ -2446,10 +2493,8 @@
           const context = parent
             ? `<p class="detail-context">${parentRecord ? "Selected " + (parent === "layouts" ? "layout: " : "filter: ") + esc(parentRecord.name) : "Select a parent above before viewing or adding child rows."}</p>`
             : "";
-          const search = parent
-            ? `<label class="search">⌕ <input type="search" data-child-search="${table}" value="${esc(searches[table] ?? "")}" aria-label="Search ${esc(d.title.toLowerCase())}" placeholder="Search products"></label>`
-            : "";
-          return `<section class="section" data-testid="panel-${table}"><h3>${esc(d.title)}</h3>${context}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${master ? "<th>Select</th>" : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${selected[table] === r.id ? "selected-row" : ""}">${master ? `<td><button class="row-action" type="button" data-parent-table="${table}" data-select="${r.id}" aria-pressed="${selected[table] === r.id}">${selected[table] === r.id ? "Selected" : "Select"}</button></td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions">${table === "presets" ? `<button class="row-action" type="button" data-view="${r.id}" data-table="${table}">View definition</button>` : ""}<button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"}>Edit</button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"}>Copy</button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"}>History</button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"}>Delete</button></td></tr>`).join("") : `<tr><td class="empty" colspan="${d.cols.length + (master ? 2 : 1)}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
+          const search = `<label class="search">⌕ <input type="search" data-child-search="${table}" value="${esc(searches[table] ?? "")}" aria-label="Search ${esc(d.title.toLowerCase())}" placeholder="Search ${esc(d.title.toLowerCase())}"></label>`;
+          return `<section class="section" data-testid="panel-${table}"><h3>${esc(d.title)}</h3>${context}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${master ? "<th>Select</th>" : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${selected[table] === r.id ? "selected-row" : ""}">${master ? `<td><button class="row-action" type="button" data-parent-table="${table}" data-select="${r.id}" aria-pressed="${selected[table] === r.id}">${selected[table] === r.id ? "Selected" : "Select"}</button></td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions">${table === "presets" ? `<button class="row-action" type="button" data-view="${r.id}" data-table="${table}" aria-label="View definition" title="View definition"></button>` : ""}<button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Edit" title="Edit"></button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Copy" title="Copy"></button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"} aria-label="History" title="History"></button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Delete" title="Delete"></button></td></tr>`).join("") : `<tr><td class="empty" colspan="${d.cols.length + (master ? 2 : 1)}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
         }
         function showHistory(table, recordId) {
           if (!$("preview-audit").checked) return;
@@ -2599,7 +2644,7 @@
               : "";
             const links =
               active.id === "presets"
-                ? '<p class="section-note"><button type="button" class="link-button" data-go="defaults">Default filters per user/FBO</button> · <button type="button" class="link-button" id="ops-save-filter">Existing OPS Search / Save Filter workflow</button>. No new filter builder is proposed. Add/Edit below illustrate the legacy field editor and are subject to verified server capabilities.</p>'
+                ? '<p class="section-note"><button type="button" class="link-button" data-go="defaults">Default filters per user/FBO</button> · <button type="button" class="link-button" id="ops-save-filter">Existing OPS Search / Save Filter workflow</button><span class="review-only">. No new filter builder is proposed. Add/Edit below illustrate the legacy field editor and are subject to verified server capabilities.</span></p>'
                 : active.id === "quick-products"
                   ? '<p class="section-note"><button type="button" class="link-button" id="default-layout-link">Existing FBO administration / default product layout workflow</button></p>'
                   : "";
@@ -2786,5 +2831,15 @@
       })();
     </script>
     <script src="https://strawpoll.com/embed.js" async></script>
+    <script>(() => {
+        document.querySelector("main.wrap").prepend(document.getElementById("pages"));
+        const toggle = document.getElementById("review-toggle");
+        toggle.addEventListener("click", () => {
+          const finished = document.body.classList.toggle("finished");
+          toggle.setAttribute("aria-pressed", String(!finished));
+          toggle.textContent = finished ? "Show review notes" : "Hide review notes";
+        });
+      })();
+    </script>
   </body>
 </html>
