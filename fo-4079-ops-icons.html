@@ -855,6 +855,243 @@
         background: rgba(0, 103, 172, 0.06);
         outline: none;
       }
+      #pages tbody tr.selected-row td:first-child {
+        box-shadow: inset 3px 0 0 #0067ac;
+      }
+      .option-switch {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        padding: 10px 12px;
+        border: 1px dashed #0067ac;
+        border-radius: 6px;
+        background: #f3f8fc;
+      }
+      .option-switch span {
+        font-weight: 600;
+      }
+      .option-switch button {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: #fff;
+        padding: 6px 12px;
+        cursor: pointer;
+      }
+      .option-switch button[aria-pressed="true"] {
+        background: #0067ac;
+        border-color: #0067ac;
+        color: #fff;
+      }
+      td.expander,
+      th.expander {
+        width: 28px;
+        color: #0067ac;
+      }
+      tr.expanded-row td {
+        background: #e8f3fb;
+      }
+      tr.child-row > td {
+        padding: 0 12px 12px 40px;
+        background: #f6f9fc;
+      }
+      .child-panel h4 {
+        margin: 12px 0 8px;
+      }
+      .section.nested {
+        margin: 0;
+      }
+      #record-dialog .child-panel {
+        margin-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+      /* Matches the FBO Configuration sidebar search (config-search + app-recent-searches). */
+      .search,
+      .rail-search {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 6px 0 10px;
+        border: 1px solid #c4c7cc;
+        border-radius: 8px;
+        background: #fff;
+        color: #44474e;
+        box-sizing: border-box;
+      }
+      .rail-search {
+        width: 100%;
+      }
+      .search:focus-within {
+        border-color: #0067ac;
+      }
+      .search input {
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        padding: 0;
+        background: transparent;
+        font: 400 14px/20px inherit;
+        font-family: inherit;
+        color: #1b1c1e;
+      }
+      .search input::-webkit-search-cancel-button {
+        display: none;
+      }
+      .search .s-icon {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: currentColor;
+      }
+      .search .s-btn {
+        display: none;
+        width: 28px;
+        height: 28px;
+        flex: none;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #44474e;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .search .s-btn:hover {
+        background: #eef1f4;
+      }
+      .search .s-btn.show {
+        display: inline-flex;
+      }
+      .search .s-chev svg {
+        transition: transform 0.15s;
+      }
+      .search .s-chev[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .card:has(.recent-panel),
+      .table-scroll:has(.recent-panel) {
+        overflow: visible;
+      }
+      .recent-panel {
+        position: absolute;
+        top: calc(100% + 4px);
+        right: 0;
+        z-index: 40;
+        width: 360px;
+        max-width: 90vw;
+        background: #fff;
+        border-radius: 6px;
+        box-shadow:
+          0 4px 16px rgba(0, 0, 0, 0.18),
+          0 1px 3px rgba(0, 0, 0, 0.12);
+        color: #1b1c1e;
+        text-align: left;
+      }
+      .rail .recent-panel {
+        left: 0;
+        right: auto;
+      }
+      .recent-panel header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px 6px;
+      }
+      .recent-panel header span {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5f6368;
+        font-weight: 600;
+      }
+      .recent-panel header button {
+        border: 0;
+        background: none;
+        color: #0067ac;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .recent-panel ul {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 4px;
+      }
+      .recent-panel li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        cursor: pointer;
+      }
+      .recent-panel li:hover,
+      .recent-panel li.active {
+        background: #eef4fa;
+      }
+      .recent-panel li .s-icon {
+        width: 18px;
+        height: 18px;
+        fill: #5f6368;
+        flex: none;
+      }
+      .recent-panel .r-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .recent-panel .r-term {
+        display: block;
+        font-size: 14px;
+      }
+      .recent-panel .r-meta {
+        display: block;
+        font-size: 12px;
+        color: #5f6368;
+      }
+      .recent-panel .r-remove {
+        visibility: hidden;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        color: #5f6368;
+        font-size: 14px;
+      }
+      .recent-panel li:hover .r-remove,
+      .recent-panel li.active .r-remove {
+        visibility: visible;
+      }
+      .recent-panel .r-empty {
+        padding: 10px 14px 14px;
+        font-size: 13px;
+        color: #5f6368;
+      }
+      .recent-panel footer {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 8px 14px;
+        border-top: 1px solid #e3e6ea;
+        font-size: 11px;
+        color: #5f6368;
+      }
+      .recent-panel kbd {
+        font: 11px inherit;
+        font-family: inherit;
+        border: 1px solid #c4c7cc;
+        border-radius: 3px;
+        padding: 0 4px;
+        background: #f6f7f9;
+      }
     </style>
   </head>
   <body class="finished">
@@ -980,7 +1217,13 @@
       <p id="review-status" role="status" aria-live="polite"></p>
       <section class="prototype" id="pages" aria-label="OPS Screen configuration pages">
         <aside class="rail" aria-label="Configuration navigation">
-          <div class="rail-search">⌕ &nbsp; Search configuration</div>
+          <label class="search rail-search"
+            ><input
+              id="rail-search"
+              type="search"
+              placeholder="Search configuration"
+              aria-label="Search configuration"
+          /></label>
           <div class="rail-title">OPS Screen &nbsp;⌄</div>
           <nav id="page-nav" aria-label="All eight FO-4079 pages"></nav>
           <small
@@ -1016,8 +1259,7 @@
                       </button></span
                     >
                     <label class="search proposal-only"
-                      >⌕
-                      <input
+                      ><input
                         id="category-search"
                         type="search"
                         placeholder="Search categories"
@@ -1043,19 +1285,6 @@
                   </div>
                 </div>
               </section>
-              <p class="section-note proposal-only">
-                <button
-                  type="button"
-                  class="link-button"
-                  id="product-assignment"
-                >
-                  Setup products with OPS categories and icons
-                </button>
-                <span class="review-only">
-                  - existing, independently authorized workflow; not a new
-                  product editor.</span
-                >
-              </p>
               <section class="section">
                 <h3>Icons</h3>
                 <div class="card">
@@ -1067,18 +1296,10 @@
                         data-export="icons"
                       >
                         Download to Excel
-                      </button>
-                      <a
-                        class="link-button"
-                        href="https://pictogrammers.github.io/@mdi/font/7.3.67/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >Material Design Icons</a
-                      ></span
+                      </button></span
                     >
                     <label class="search proposal-only"
-                      >⌕
-                      <input
+                      ><input
                         id="icon-search"
                         type="search"
                         placeholder="Search icons"
@@ -1739,7 +1960,7 @@
               "Keep the two stacked, independently scrollable tables and the existing category editor. Add and edit categories and icons, conditional history and confirmed delete.",
               "Category sort index defaults to 0; order by sort index then name. Icons order by description. Classic editors use a page size of 20.",
               "User-requested enhancement: each search immediately left of Add new; one searchable Icon field with its selected glyph and glyph-rich options. Preserve both Material ligatures and MDI class strings.",
-              "Preserve both Excel downloads, the MDI catalog link and the independently authorized product-assignment workflow; leave the classic paths reachable while parity is pending.",
+              "Preserve both Excel downloads; leave the classic paths reachable while parity is pending. The MDI catalog link and the product-assignment link are not part of the FO-4079 acceptance criteria and are not carried over.",
             ],
             validation:
               "Required category name, existing selected icon and whole-number sort index; category-name duplicate refusal in the dedicated mutator. Icon description/ligature required there. Preserve identifiers; verify exact limits, reference/deletion constraints and actual rendered fonts.",
@@ -1747,7 +1968,7 @@
               "Page: Product.Admin. Category and icon entity operations are checked separately; icon operations require System in the current behavior map. Audit is separately authorized. Product assignment has its own product-edit/FBO gate.",
             read: "Reuse the dedicated category/icon repository loader and icon lookup semantics behind typed page requests/responses.",
             write:
-              "Typed category and icon mutations; independently authorized audit; preserve exports and product-assignment entry point. The current generic URL/section/dictionary wire contract is not full typed-endpoint acceptance.",
+              "Typed category and icon mutations; independently authorized audit; preserve exports. The current generic URL/section/dictionary wire contract is not full typed-endpoint acceptance.",
             sources:
               "AdminProductOpsCategory.aspx; ProductOpsCategoryTableEditor; IconTableEditor; FboConfigurationService; PageLinks; TableDictionaryEntryBehaviors.",
             status:
@@ -1982,6 +2203,20 @@
         let dialogAction = null;
         const events = [];
         const selected = { serviceFilters: "sf1", layouts: "l1" };
+        const childOf = { serviceFilters: "serviceProducts", layouts: "quickProducts" };
+        const expanded = { serviceFilters: null, layouts: null };
+        let parentMode = "A";
+        const parentModes = [
+          ["A", "Click a row to load its products below"],
+          ["B", "Products inside the record details"],
+          ["C", "Expand a row to show its products"],
+        ];
+        window.fboParentRow = (table, id) => {
+          selected[table] = id;
+          if (parentMode === "C")
+            expanded[table] = expanded[table] === id ? null : id;
+          draw();
+        };
         const scopes = {};
         const searches = {};
         const fbos = ["FBO-A", "FBO-B", "FBO-C"];
@@ -2392,9 +2627,14 @@
               : model[table].find((r) => r.id === recordId);
           const definition = defs[table];
           if (definition.parent && !selected[definition.parent]) return;
+          let fields = renderFields(table, row);
+          if (parentMode === "B" && childOf[table] && row) {
+            selected[table] = row.id;
+            fields += `<div class="child-panel" id="dialog-children"><h4>${esc(defs[childOf[table]].title)}</h4>${tablePanel(childOf[table], true)}</div>`;
+          }
           openDialog(
             (row ? "Edit " : "Add ") + definition.singular,
-            renderFields(table, row),
+            fields,
             () => {
               const values = valuesFor(table);
               const error =
@@ -2488,7 +2728,7 @@
             return String(a.name ?? "").localeCompare(b.name ?? "");
           });
         }
-        function tablePanel(table) {
+        function tablePanel(table, nested = false) {
           const d = defs[table],
             rows = rowsFor(table),
             parent = d.parent;
@@ -2498,11 +2738,28 @@
             ? model[parent].find((r) => r.id === selected[parent])
             : null;
           const master = ["serviceFilters", "layouts"].includes(table);
-          const context = parent
-            ? `<p class="detail-context">${parentRecord ? "Selected " + (parent === "layouts" ? "layout: " : "filter: ") + esc(parentRecord.name) : "Select a parent above before viewing or adding child rows."}</p>`
-            : "";
-          const search = `<label class="search">⌕ <input type="search" data-child-search="${table}" value="${esc(searches[table] ?? "")}" aria-label="Search ${esc(d.title.toLowerCase())}" placeholder="Search ${esc(d.title.toLowerCase())}"></label>`;
-          return `<section class="section" data-testid="panel-${table}"><h3>${esc(d.title)}</h3>${context}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${master ? "<th>Select</th>" : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${selected[table] === r.id ? "selected-row" : ""}">${master ? `<td><button class="row-action" type="button" data-parent-table="${table}" data-select="${r.id}" aria-pressed="${selected[table] === r.id}">${selected[table] === r.id ? "Selected" : "Select"}</button></td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions"><button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Edit" title="Edit"></button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Copy" title="Copy"></button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"} aria-label="History" title="History"></button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Delete" title="Delete"></button></td></tr>`).join("") : `<tr><td class="empty" colspan="${d.cols.length + (master ? 2 : 1)}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
+          const child = childOf[table];
+          const expandable = master && parentMode === "C";
+          const heading = nested
+            ? ""
+            : `<h3>${esc(parent && parentRecord ? d.title + " for " + parentRecord.name : d.title)}</h3>`;
+          const search = `<label class="search"><input type="search" data-child-search="${table}" value="${esc(searches[table] ?? "")}" aria-label="Search ${esc(d.title.toLowerCase())}" placeholder="Search ${esc(d.title.toLowerCase())}"></label>`;
+          const colCount = d.cols.length + 1 + (expandable ? 1 : 0);
+          const rowClass = (r) =>
+            master && parentMode === "A" && selected[table] === r.id
+              ? "selected-row"
+              : expandable && expanded[table] === r.id
+                ? "expanded-row"
+                : "";
+          const parentAttrs = (r) =>
+            master && parentMode !== "B"
+              ? ` data-parent-row="${r.id}" data-table="${table}"${expandable ? ` aria-expanded="${expanded[table] === r.id}"` : ""}`
+              : "";
+          const childRow = (r) =>
+            expandable && expanded[table] === r.id
+              ? `<tr class="child-row"><td colspan="${colCount}"><div class="child-panel"><h4>${esc(defs[child].title)} for ${esc(r.name)}</h4>${tablePanel(child, true)}</div></td></tr>`
+              : "";
+          return `<section class="section${nested ? " nested" : ""}" data-testid="panel-${table}">${heading}<div class="card"><div class="toolbar">${search}<button class="primary" type="button" data-add="${table}" ${canWrite && (!parent || parentRecord) ? "" : "disabled"} data-testid="add-${table}">+ Add new</button></div><div class="table-scroll"><table><thead><tr>${expandable ? '<th class="expander"><span class="sr-only">Expand</span></th>' : ""}${d.cols.map((c) => `<th>${esc(columnLabels[c])}</th>`).join("")}<th>Actions</th></tr></thead><tbody>${rows.length ? rows.map((r) => `<tr class="${rowClass(r)}"${parentAttrs(r)}>${expandable ? `<td class="expander" aria-hidden="true">${expanded[table] === r.id ? "▾" : "▸"}</td>` : ""}${d.cols.map((c) => `<td>${esc(c === "preset" ? presetName(r[c]) : typeof r[c] === "boolean" ? (r[c] ? "Yes" : "No") : r[c])}</td>`).join("")}<td class="actions"><button class="row-action" type="button" data-edit-record="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Edit" title="Edit"></button>${master ? `<button class="row-action" type="button" data-copy="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Copy" title="Copy"></button>` : ""}<button class="row-action" type="button" data-history="${r.id}" data-table="${table}" ${audit ? "" : "disabled"} aria-label="History" title="History"></button><button class="row-action danger" type="button" data-delete="${r.id}" data-table="${table}" ${canWrite ? "" : "disabled"} aria-label="Delete" title="Delete"></button></td></tr>${childRow(r)}`).join("") : `<tr><td class="empty" colspan="${colCount}">${parent && !parentRecord ? "Select a parent to view its products." : "No records to display."}</td></tr>`}</tbody></table></div></div></section>`;
         }
         function showHistory(table, recordId) {
           if (!$("preview-audit").checked) return;
@@ -2656,8 +2913,16 @@
                 : active.id === "quick-products"
                   ? '<p class="section-note"><button type="button" class="link-button" id="default-layout-link">Existing FBO administration / default product layout workflow</button></p>'
                   : "";
+            const hasChildren = active.tables.some((t) => childOf[t]);
+            const modeSwitch = hasChildren
+              ? `<div class="option-switch" role="group" aria-label="Parent and products layout option"><span>Layout option:</span>${parentModes.map(([key, text]) => `<button type="button" data-parent-mode="${key}" aria-pressed="${parentMode === key}"><b>${key}</b> ${esc(text)}</button>`).join("")}</div>`
+              : "";
+            const shownTables =
+              hasChildren && parentMode !== "A"
+                ? active.tables.filter((t) => !Object.values(childOf).includes(t))
+                : active.tables;
             $("native-page").innerHTML =
-              filter + links + active.tables.map(tablePanel).join("");
+              modeSwitch + filter + links + shownTables.map((t) => tablePanel(t)).join("");
           }
           requirements();
           $("mobile-page").value = active.id;
@@ -2710,7 +2975,11 @@
           const button = event.target.closest("button");
           if (!button || button.disabled) return;
           const d = button.dataset;
-          if (d.page || d.go) {
+          if (d.parentMode) {
+            parentMode = d.parentMode;
+            expanded.serviceFilters = expanded.layouts = null;
+            draw();
+          } else if (d.page || d.go) {
             navigate(d.page || d.go);
             if (d.go) $("designs").scrollIntoView({ block: "start" });
           } else if (d.add) edit(d.add);
@@ -2794,8 +3063,11 @@
             const table = event.target.dataset.childSearch,
               position = event.target.selectionStart;
             searches[table] = event.target.value;
-            draw();
-            const replacement = document.querySelector(
+            const inDialog = event.target.closest("#dialog-children");
+            if (inDialog)
+              inDialog.innerHTML = `<h4>${esc(defs[table].title)}</h4>${tablePanel(table, true)}`;
+            else draw();
+            const replacement = (inDialog || document).querySelector(
               `[data-child-search="${table}"]`,
             );
             replacement.focus();
@@ -2809,12 +3081,6 @@
           openDialog(
             "Classic fallback - " + active.title,
             `<p><code>~/admin/${esc(active.legacy)}</code></p><p>The actual app must keep this authorized classic page reachable until its native replacement is live-verified. This public review does not choose an environment, link to live customer data, or remove that fallback.</p>`,
-          ),
-        );
-        $("product-assignment").addEventListener("click", () =>
-          openDialog(
-            "Existing product/category assignment",
-            "<p>Preserve the existing product-assignment workflow and its independent product-edit/location authorization. This mockup does not clone that product editor or grant access from the configuration page.</p>",
           ),
         );
         $("add-icon").addEventListener("click", () => edit("iconCatalog"));
@@ -2839,20 +3105,35 @@
         document.addEventListener("click", (event) => {
           if (event.target.closest("button, a, input, select, textarea")) return;
           const row = event.target.closest("#pages tbody tr");
-          const open = row && row.querySelector(openTrigger);
+          if (!row || row.classList.contains("child-row")) return;
+          if (row.dataset.parentRow) {
+            window.fboParentRow(row.dataset.table, row.dataset.parentRow);
+            return;
+          }
+          const open = row.querySelector(openTrigger);
           if (open && !open.disabled) open.click();
         });
         document.addEventListener("keydown", (event) => {
           if (event.key !== "Enter" || !event.target.matches("#pages tbody tr")) return;
+          if (event.target.dataset.parentRow) {
+            const { table, parentRow } = event.target.dataset;
+            window.fboParentRow(table, parentRow);
+            document.querySelector(`[data-parent-row="${parentRow}"]`)?.focus();
+            return;
+          }
           const open = event.target.querySelector(openTrigger);
           if (open && !open.disabled) open.click();
         });
         const markRows = () =>
-          document.querySelectorAll("#pages tbody tr").forEach((row) => {
+          document.querySelectorAll("#pages tbody tr:not(.child-row)").forEach((row) => {
             if (row.querySelector(openTrigger) && !row.hasAttribute("tabindex")) {
               row.tabIndex = 0;
               row.classList.add("row-open");
-              row.title = "Click to open details";
+              row.title = row.dataset.parentRow
+                ? row.hasAttribute("aria-expanded")
+                  ? "Click to expand or collapse products"
+                  : "Click to show products below"
+                : "Click to open details";
             }
           });
         markRows();
@@ -2866,6 +3147,229 @@
           const finished = document.body.classList.toggle("finished");
           toggle.setAttribute("aria-pressed", String(!finished));
           toggle.textContent = finished ? "Show review notes" : "Hide review notes";
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const MAX = 10;
+        const svg = (d) =>
+          `<svg class="s-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+        const ICON = {
+          search:
+            "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+          close:
+            "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+          more: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z",
+          history:
+            "M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6a7 7 0 1 1 2.05 4.95l-1.42 1.42A9 9 0 1 0 13 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z",
+        };
+        const keyOf = (input) =>
+          "fo4079-recent:" + (input.dataset.childSearch || input.id);
+        const load = (input) => {
+          try {
+            return JSON.parse(localStorage.getItem(keyOf(input))) || [];
+          } catch {
+            return [];
+          }
+        };
+        const save = (input, list) =>
+          localStorage.setItem(keyOf(input), JSON.stringify(list.slice(0, MAX)));
+        const esc = (s) =>
+          String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+        const scopeOf = (input) =>
+          input.closest(".card") || input.closest(".section") || input.closest(".rail");
+        function resultCount(input) {
+          const scope = scopeOf(input);
+          if (!scope) return null;
+          if (input.id === "rail-search")
+            return [...scope.querySelectorAll("#page-nav .rail-item")].filter((b) => !b.hidden).length;
+          return [...scope.querySelectorAll("tbody tr")].filter(
+            (r) =>
+              !r.classList.contains("child-row") &&
+              !r.closest("tr.child-row") &&
+              !r.querySelector("td[colspan]") &&
+              r.offsetParent !== null,
+          ).length;
+        }
+        function record(input) {
+          const term = input.value.trim();
+          if (!term) return;
+          const list = load(input).filter((e) => e.term.toLowerCase() !== term.toLowerCase());
+          list.unshift({ term, count: resultCount(input), at: Date.now() });
+          save(input, list);
+          enhance(input.closest(".search"));
+        }
+        const ago = (at) => {
+          const m = Math.round((Date.now() - at) / 60000);
+          return m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+        };
+        function enhance(label) {
+          if (!label) return;
+          const input = label.querySelector("input");
+          if (!label.dataset.enhanced) {
+            label.dataset.enhanced = "1";
+            label.insertAdjacentHTML("afterbegin", svg(ICON.search));
+            label.insertAdjacentHTML(
+              "beforeend",
+              `<button type="button" class="s-btn s-clear" aria-label="Clear search">${svg(ICON.close)}</button><button type="button" class="s-btn s-chev" aria-label="Show recent searches" aria-expanded="false">${svg(ICON.more)}</button>`,
+            );
+          }
+          label.querySelector(".s-clear").classList.toggle("show", !!input.value);
+          label.querySelector(".s-chev").classList.toggle("show", load(input).length > 0);
+        }
+        function closePanels(except) {
+          document.querySelectorAll(".recent-panel").forEach((p) => {
+            if (p !== except) {
+              p.closest(".search")?.querySelector(".s-chev")?.setAttribute("aria-expanded", "false");
+              p.remove();
+            }
+          });
+        }
+        function openPanel(label, filterTyped) {
+          const input = label.querySelector("input");
+          closePanels();
+          const typed = filterTyped ? input.value.trim().toLowerCase() : "";
+          const list = load(input).filter((e) => !typed || e.term.toLowerCase().includes(typed));
+          const bold = (t) => {
+            if (!typed) return esc(t);
+            const i = t.toLowerCase().indexOf(typed);
+            return esc(t.slice(0, i)) + "<strong>" + esc(t.slice(i, i + typed.length)) + "</strong>" + esc(t.slice(i + typed.length));
+          };
+          const panel = document.createElement("div");
+          panel.className = "recent-panel";
+          panel.setAttribute("role", "dialog");
+          panel.setAttribute("aria-label", "Recent searches");
+          panel.innerHTML =
+            `<header><span>Recent searches</span>${list.length ? '<button type="button" class="r-clear-all">Clear all</button>' : ""}</header>` +
+            (list.length
+              ? `<ul role="listbox">${list
+                  .map(
+                    (e, i) =>
+                      `<li role="option" data-i="${i}" data-term="${esc(e.term)}">${svg(ICON.history)}<span class="r-text"><span class="r-term">${bold(e.term)}</span><span class="r-meta">${e.count === null ? "" : e.count === 1 ? "1 result · " : e.count + " results · "}${ago(e.at)}</span></span><button type="button" class="r-remove" aria-label="Remove ${esc(e.term)}">✕</button></li>`,
+                  )
+                  .join("")}</ul>`
+              : `<p class="r-empty">Your last ${MAX} searches in this box will appear here.</p>`) +
+            `<footer><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> search</span><span><kbd>Del</kbd> remove</span><span><kbd>Esc</kbd> close</span></footer>`;
+          panel.addEventListener("mousedown", (e) => e.preventDefault());
+          label.appendChild(panel);
+          label.querySelector(".s-chev").setAttribute("aria-expanded", "true");
+        }
+        function choose(input, term) {
+          input.value = term;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          // Searches inside the mockup tables re-render the input; record against the live one.
+          const live =
+            (input.dataset.childSearch &&
+              document.querySelector(`[data-child-search="${input.dataset.childSearch}"]`)) ||
+            (document.contains(input) ? input : null);
+          if (live) {
+            record(live);
+            live.focus();
+          }
+        }
+        function railFilter(input) {
+          const q = input.value.trim().toLowerCase();
+          document.querySelectorAll("#page-nav .rail-item").forEach((b) => {
+            b.hidden = !!q && !b.textContent.toLowerCase().includes(q);
+          });
+        }
+        const enhanceAll = () => document.querySelectorAll("label.search").forEach(enhance);
+        enhanceAll();
+        new MutationObserver(enhanceAll).observe(document.body, { childList: true, subtree: true });
+
+        document.addEventListener("input", (e) => {
+          const label = e.target.closest?.("label.search");
+          if (!label) return;
+          if (e.target.id === "rail-search") railFilter(e.target);
+          closePanels();
+          enhance(e.target.closest("label.search") || label);
+        });
+        document.addEventListener("click", (e) => {
+          const label = e.target.closest("label.search");
+          if (!label) return closePanels();
+          const input = label.querySelector("input");
+          if (e.target.closest(".s-clear")) {
+            e.preventDefault();
+            choose(input, "");
+            return;
+          }
+          if (e.target.closest(".s-chev")) {
+            e.preventDefault();
+            label.querySelector(".recent-panel") ? closePanels() : openPanel(label, false);
+            return;
+          }
+          if (e.target.closest(".r-clear-all")) {
+            e.preventDefault();
+            save(input, []);
+            closePanels();
+            enhance(label);
+            return;
+          }
+          const li = e.target.closest(".recent-panel li");
+          if (li && e.target.closest(".r-remove")) {
+            e.preventDefault();
+            save(input, load(input).filter((x) => x.term !== li.dataset.term));
+            enhance(label);
+            openPanel(label, false);
+            return;
+          }
+          if (li) {
+            e.preventDefault();
+            closePanels();
+            choose(input, li.dataset.term);
+          }
+        });
+        document.addEventListener("keydown", (e) => {
+          const input = e.target;
+          if (!(input instanceof HTMLInputElement) || !input.closest("label.search")) return;
+          const label = input.closest("label.search");
+          const panel = label.querySelector(".recent-panel");
+          const items = panel ? [...panel.querySelectorAll("li")] : [];
+          const active = items.findIndex((li) => li.classList.contains("active"));
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (!panel) {
+              if (e.key === "ArrowDown" && load(input).length) openPanel(label, false);
+              e.preventDefault();
+              return;
+            }
+            if (!items.length) return;
+            e.preventDefault();
+            const next = (active + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+            items.forEach((li, i) => li.classList.toggle("active", i === next));
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            if (panel && active >= 0) {
+              closePanels();
+              choose(input, items[active].dataset.term);
+            } else {
+              closePanels();
+              record(input);
+            }
+          } else if (e.key === "Delete" && panel && active >= 0) {
+            e.preventDefault();
+            save(input, load(input).filter((x) => x.term !== items[active].dataset.term));
+            enhance(label);
+            openPanel(label, false);
+          } else if (e.key === "Escape" && panel) {
+            e.preventDefault();
+            closePanels();
+          }
+        });
+        document.addEventListener("mousedown", (e) => {
+          if (e.target.closest?.("label.search .s-btn")) e.preventDefault();
+        });
+        document.addEventListener("focusout", (e) => {
+          const input = e.target;
+          if (!(input instanceof HTMLInputElement) || !input.closest("label.search")) return;
+          if (e.relatedTarget && input.closest("label.search").contains(e.relatedTarget)) return;
+          // Re-rendered (replaced) inputs are not finished searches.
+          setTimeout(() => {
+            if (document.contains(input) && document.activeElement !== input) {
+              record(input);
+              input.closest("label.search")?.querySelector(".recent-panel") && closePanels();
+            }
+          }, 0);
         });
       })();
     </script>
